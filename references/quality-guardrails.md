@@ -130,6 +130,7 @@ Run this checklist before shipping:
 - No `overflow: hidden` to hide content?
 - All font sizes use `clamp()`?
 - Canvas is fixed 1920x1080 with letterbox scaling?
+- Overflow audit run on the rendered deck? (see Rendered-Output Verification in references/phase5-polish.md)
 
 ### Taste
 
@@ -148,6 +149,8 @@ Run this checklist before shipping:
 | Fonts not loading | Check Fontshare/Google Fonts URL |
 | Animations not working | Verify Intersection Observer is running |
 | PDF has blank pages | Wait for animations to settle before printing |
+| Vision QA returns empty responses on slide screenshots | Retry with a non-thinking variant of the same model, or fall back to measurement-only QA (overflow audit plus `getBoundingClientRect`) |
+| Vision QA flags a layout problem | Verify with `getBoundingClientRect` before fixing; vision models hallucinate misalignments |
 | Slide content overflows | Split the slide. Never use overflow:hidden to hide content |
 | Text too small on projector | Body minimum 28px at 1920x1080. Never below 24px |
 | Deck looks AI-generated | Run the Anti-Patterns checklist, Designer's Eye critique, and Copy Voice Discipline bar test |

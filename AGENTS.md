@@ -47,6 +47,7 @@ Follow the workflow in `SKILL.md`:
 - **`prefers-reduced-motion` path**: required for every animated deck
 - **No AI slop**: run the anti-patterns checklist before delivery (see references/quality-guardrails.md)
 - **No slogan register**: every line of copy passes the bar test, would someone say this out loud (see Copy Voice Discipline in references/quality-guardrails.md)
+- **Verify the render before delivery**: run the overflow audit and screenshot review (see Rendered-Output Verification in references/phase5-polish.md)
 - **Progressive disclosure**: load reference files on demand, not all at once
 
 ## Theme selection

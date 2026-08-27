@@ -189,6 +189,7 @@ The `SKILL.md` covers the full pipeline:
 - `prefers-reduced-motion` path required for every animated deck
 - Banned words list (unleash, elevate, seamless, transformative, etc.)
 - Copy Voice Discipline: bar test per line, read-aloud gate before delivery (catches AI-sounding copy that banned-word lists miss)
+- Rendered-Output Verification: headless-browser overflow audit plus screenshot review before delivery
 - Data Slop Rule: never add statistics the user did not provide
 - 30% Copy Cut Rule: would cutting 30% make this clearer?
 - Industry Theme Constraints (banned combinations per audience)

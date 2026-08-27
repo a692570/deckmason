@@ -287,6 +287,23 @@ Quick Wins (if only 5 min): [top 3]
 
 ---
 
+## Rendered-Output Verification
+
+Every check above this section is judgment-based. Judgment misses layout bugs that measurement catches: a footer colliding with fixed controls, a table row with a shifted baseline, a diagram column drifting out of alignment. Verify the rendered output programmatically before delivery:
+
+1. **Overflow audit**: load the deck in a headless browser (Playwright, or `chrome --headless` with a script) and check every slide for elements extending beyond the 1920x1080 canvas. Fix or split before delivery.
+2. **Screenshot review**: capture every slide as a PNG and review the images. Rendered pixels catch what HTML cannot: font fallbacks, contrast drift, clipped footers, controls overlapping content.
+3. **Measure before trusting vision claims**: if you use a vision model to review screenshots, verify any flagged geometry problem (position, centering, overflow) with `getBoundingClientRect()` before fixing. Vision models hallucinate layout issues; pixel math does not.
+
+Example overflow check, run per slide in the browser context:
+
+```js
+[...document.querySelectorAll('.slide.active *')]
+  .filter(el => el.getBoundingClientRect().bottom > 1085 && !el.closest('.footer'))
+```
+
+---
+
 ## Narrative Spine and Slide Rhythm
 
 **Through-line concept:** Every deck needs a spine, a single concept that threads through all slides and makes the presentation feel authored rather than assembled. A deck with a concept feels like someone made a deliberate choice. A deck without one feels like slides happened.

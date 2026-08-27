@@ -316,3 +316,5 @@ Flag at least one slide that will stick. Five types, pick one:
 5. **Shocking stat**: a number made visceral and tangible
 
 The moment must reinforce the thesis, not decorate it.
+
+**Sound-bite guardrail:** a coined phrase must pass the bar test (see Copy Voice Discipline in `references/quality-guardrails.md`): would a person say this sentence out loud? If it fails, use a shocking stat or a plain assertion instead. Coined slogans are the most common way a deck drifts into AI-sounding copy, and banned-word checks cannot catch them.

@@ -46,6 +46,7 @@ Follow the workflow in `SKILL.md`:
 - **No `overflow: hidden` to hide content**: split the slide instead
 - **`prefers-reduced-motion` path**: required for every animated deck
 - **No AI slop**: run the anti-patterns checklist before delivery (see references/quality-guardrails.md)
+- **No slogan register**: every line of copy passes the bar test, would someone say this out loud (see Copy Voice Discipline in references/quality-guardrails.md)
 - **Progressive disclosure**: load reference files on demand, not all at once
 
 ## Theme selection

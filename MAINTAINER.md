@@ -58,7 +58,6 @@ Before publishing, grep for and remove:
 
 ## Last sync
 
-**Date:** 2026-07-31
-**From:** `ppt-creator` skill (1544-line SKILL.md + 14 reference files)
-**What changed:** Full rewrite. Ported all brand-agnostic advances: Pyramid Principle, Canvas Scale Architecture, Viewport Fitting Rules, Editorial Layout Discipline, Agent Authoring Discipline, 20 Extended Style Presets + Kami Warm Editorial, Image Slides Mode, pptxgenjs PPTX path, Cinematic Slide Mode, Slide Background Image System (7 roles), Designer's Eye 5-Dimension Critique, Voice Guidance by Deck Type, Anti-patterns catalog, Industry Theme Constraints, Chart Anti-patterns, Pre-Flight Scoping, Page Type Taxonomy, HTML Slide Template Library (32 templates), Narrative Spine, Vertical Budget Math, One Idea Per Slide, Swiss International Strict Mode, Editorial Web Deck Mode, Theme Variation Protocol, Design Philosophy School System, Speaker Notes Overlay, Animation Patterns.
-**Stripped:** All brand-specific content, internal path conventions, internal tooling references.
+**Date:** 2026-08-27
+**From:** `ppt-creator` skill (Copy Voice Discipline section)
+**What changed:** Ported Copy Voice Discipline: bar test per line, plain compression over clever compression, no line exists to be quoted, every claim carries a number or a name, read-aloud gate before delivery, and a sound-bite guardrail on Memorable Moment (phase5-polish). Added bar-test and read-aloud items to the Self-Check Content list and the "deck looks AI-generated" troubleshooting row. Internal references stripped per checklist: the read-aloud diagnostic is described inline instead of pointing at the internal humanizer skill, and company-specific examples genericized.

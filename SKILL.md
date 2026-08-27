@@ -6,7 +6,7 @@ Requires an AI coding agent with file system access: Claude Code, Cursor, Codex 
 
 ## Output Quality Standard
 
-Every presentation should feel like it belongs on a top-tier SaaS marketing page or editorial spread. Clean, confident, minimal, professional. No AI slop. No generic gradients. No filler copy.
+Every presentation should feel like it belongs on a top-tier SaaS marketing page or editorial spread. Clean, confident, minimal, professional. No AI slop. No generic gradients. No filler copy. Copy reads like speech, not slogans: every line passes the bar test, would someone say this out loud (see Copy Voice Discipline in `references/quality-guardrails.md`).
 
 ---
 
@@ -118,7 +118,7 @@ Full details for all specialized modes: `references/specialized-modes.md`
 
 ### Quality guardrails (load before delivery)
 
-All quality guardrails, banned words, Data Slop Rule, 30% Copy Cut Rule, Self-Check Before Delivery, troubleshooting, and requirements: `references/quality-guardrails.md`
+All quality guardrails, banned words, Copy Voice Discipline, Data Slop Rule, 30% Copy Cut Rule, Self-Check Before Delivery, troubleshooting, and requirements: `references/quality-guardrails.md`
 
 ---
 

@@ -1,6 +1,6 @@
 # Quality Guardrails
 
-Summary: All quality guardrails, banned words, Data Slop Rule, 30% Copy Cut Rule, Self-Check Before Delivery checklist, troubleshooting, and requirements. Load this file before delivering any deck.
+Summary: All quality guardrails, banned words, Copy Voice Discipline, Data Slop Rule, 30% Copy Cut Rule, Self-Check Before Delivery checklist, troubleshooting, and requirements. Load this file before delivering any deck.
 
 ---
 
@@ -15,6 +15,22 @@ One idea per slide. If you're tempted to put two ideas on one slide, split them.
 `unleash`, `elevate`, `revolutionize`, `seamless`, `transformative`, `next-gen`, `powerful solution`, `transformative platform`
 
 Rewrite with specific claims instead of jargon.
+
+---
+
+## Copy Voice Discipline
+
+Prevents the most common quality failure on styled decks: copy that passes mechanical checks but reads as machine-written because the register is performative. Aphorism-stacked lines, coined phrases, and staccato fragment chains are the tells. This section activates whenever the user asks for human, natural, plain, or humanizer-style copy, and defaults on for buyer- or recruiter-facing decks.
+
+Rules:
+
+1. Plain compression over clever compression. When space is tight, cut words, never coin phrases to fit.
+2. Bar test every line: would a person say this sentence out loud? If not, rewrite. "Acme doesn't host its own events." passes. "Guest spots earn goodwill. Hosted rooms earn pipeline." does not.
+3. No line exists to be quoted. If a line's only job is memorability, replace it with a fact.
+4. Every claim carries a number, a name, or a date. Adjective-only claims ("high-signal", "ownable", "compounding") must become specifics or be cut.
+5. One idea per line. No rule-of-three stacking, no dramatic fragment chains, no parallel constructions used for rhythm.
+6. Headings state facts the audience can test. Cover slogans only when explicitly requested.
+7. Before delivery, read all slide copy and speaker notes out loud, at speed. Flag every stumble, every repeated sentence opener, every phrase that sounds generic when spoken. Banned-word greps cannot catch register failures; this pass can.
 
 ---
 
@@ -97,6 +113,8 @@ Run this checklist before shipping:
 ### Content
 
 - No filler copy, no banned words?
+- Every line passes the bar test? (Copy Voice Discipline)
+- Read-aloud pass done on all copy and speaker notes?
 - No invented statistics or fabricated quotes?
 - Every word earns its space? (30% copy cut rule)
 - No emoji as icons?
@@ -132,7 +150,7 @@ Run this checklist before shipping:
 | PDF has blank pages | Wait for animations to settle before printing |
 | Slide content overflows | Split the slide. Never use overflow:hidden to hide content |
 | Text too small on projector | Body minimum 28px at 1920x1080. Never below 24px |
-| Deck looks AI-generated | Run the Anti-Patterns checklist and Designer's Eye critique |
+| Deck looks AI-generated | Run the Anti-Patterns checklist, Designer's Eye critique, and Copy Voice Discipline bar test |
 | Slides feel monotonous | Check page rhythm: no 3+ consecutive same-weight slides |
 
 ---

@@ -35,7 +35,7 @@ Your three ideas must come from three different rows of the table. For each one,
 Drop an idea if it fails any of these.
 
 1. **Swap.** Replace the subject with a different one. If the idea still works, it belongs to neither.
-2. **States.** Write down what the idea looks like on each slide in your outline. You need at least four clearly different states, or one per slide if the deck has fewer than eight. "Same as before" on more than a third of the slides is a fail.
+2. **States.** Write down what the idea looks like on each slide in your outline. You need at least four clearly different states. In a deck of seven slides or fewer, every slide needs its own. "Same as before" on more than a third of the slides is a fail.
 3. **Work.** Say what the viewer learns from it without reading. It should show an amount, a position, a change, or a cause.
 4. **Reach.** Can you build it well with type, flat shapes, simple drawn geometry, real data, or pictures you may use? If it needs an illustration you cannot make, find another way to show it.
 5. **First thought.** Write down what most people would do for this subject. If your idea is that, keep looking.
@@ -71,16 +71,16 @@ Do not take the first font that comes to mind. If you would have used it for the
 
 Write a sentence for each colour: "**[colour]** means **[kind of thing]**". For example, who is speaking, which season it is, or whether we are inside or outside. Use between two and five. A colour that does not complete the sentence is not needed. This includes the background: if you are about to write "the ground is off-white and means nothing", give the ground a meaning. Every time that kind of thing appears, it has that colour, and nothing else does.
 
-Let colours fill large flat areas, including the whole slide. White, cream, grey, charcoal, and black are the timid backgrounds. Use one for most of the deck only if the subject is really that colour, as the sky is above the Moon. Otherwise the main background has a clear hue. Take colours from the subject's real materials and make them stronger than life, the way a poster would: dough becomes yellow, a counter becomes blue tile. Check the contrast: 4.5 to 1 for text, 3 to 1 for text of 32px and up.
+Let colours fill large flat areas, including the whole slide. White, cream, grey, charcoal, and black are the timid backgrounds. Use one for most of the deck only if the subject is really that colour, as the sky is above the Moon. Otherwise the main background has a clear hue. Take colours from the subject's real materials and make them stronger than life, the way a poster would. A faded ticket stub can become a full field of pink. Check the contrast: 4.5 to 1 for text, 3 to 1 for text of 32px and up.
 
 People who are colour-blind must be able to follow it too, so pair each colour with a label or a position.
 
 ## F. Plan the layouts
 
-Write one line per slide that says where the idea is, how much of the slide it fills, and where the heading goes. For example: "3: dough fills the bottom two thirds, heading inside it" or "4: band across the middle, heading below".
+Write one line per slide that says where the idea is, how much of the slide it fills, and where the heading goes. For example: "3: ground fills the bottom two thirds, heading inside it" or "4: line crosses from the lower left, heading above it".
 
-- The idea fills at least half of most slides, counting everything that changes shape or colour because of it. If it would fit in a box in the corner, it is an illustration and not a direction. Make it bigger until it runs off an edge.
-- The heading is in at least three different places across the deck, because it goes wherever the idea leaves room.
+- The idea fills at least half of most slides, counting everything that changes shape or colour because of it. If it would fit in a box in the corner, it is an illustration and not a direction. Make it bigger until it runs off an edge. A slide where the amount is meant to be small can break this rule.
+- The heading is in at least three different places across the deck, because it goes wherever the idea leaves room. `deck.py check` fails a deck that keeps it in one place.
 - The background colour or the amount of it changes when the meaning changes.
 
 ## G. Place the big moment

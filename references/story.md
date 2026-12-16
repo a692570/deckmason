@@ -17,7 +17,7 @@ Move between how things are and how they could be. A run of problems followed by
 
 One sentence per slide. Each sentence is a claim, so "Support costs doubled in March" and not "Support costs". Read the list aloud. If it makes sense without the slides, the order is right.
 
-Keep each headline to about nine words so that it can be set large. Put the rest in the supporting sentence or the notes. "Bake when it has doubled", and not "It is ready to bake with when it has at least doubled in height after a feed".
+Keep each headline to about nine words so that it can be set large. Put the rest in the supporting sentence or the notes. "Returns doubled in March", and not "The number of items returned by customers was twice as high in March as in February".
 
 After each sentence, note the kind of evidence: a sequence, a comparison, an amount, a place, a quotation, a part of a whole. The kind of evidence decides the layout in the next step. Three slides in a row with the same kind need a break.
 

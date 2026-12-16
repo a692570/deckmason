@@ -262,7 +262,7 @@ def cmd_check(args):
             if reason:
                 warns.append(f"{text}. Reason given: {reason.group(1)}")
             else:
-                fails.append(f"{text}. Give the background a colour that means something, or say why not in <main class=\"deck\" data-plain-ground=\"reason\">")
+                fails.append(f"{text}. Give the background a color that means something, or say why not in <main class=\"deck\" data-plain-ground=\"reason\">")
         for f in missing:
             warns.append(f"deck: font {f} is named but no web font with that name loaded, so other computers will show something else")
         if log["remote"]:

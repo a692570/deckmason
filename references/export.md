@@ -35,14 +35,14 @@ Open the PDF and at least two slides of the PowerPoint file before you hand them
 python3 scripts/pptx_import.py old.pptx -o old.json
 ```
 
-This writes the text, tables, notes, theme colours, and theme fonts to `old.json`, and saves the pictures in `old-images/`. It prints a warning for anything it could not read, such as charts. Open the original to see those.
+This writes the text, tables, notes, theme colors, and theme fonts to `old.json`, and saves the pictures in `old-images/`. It prints a warning for anything it could not read, such as charts. Open the original to see those.
 
 Treat the result as source material. Ask whether the user wants the same slides in a better form or the argument rebuilt. Then start from step 1 of `SKILL.md`. Keep every fact and note unless they agree to drop it.
 
 ## Start from a brand
 
 - From a PowerPoint file: use `theme.colors` and `theme.fonts` in the imported JSON.
-- From a website: read its CSS for font families and colours, and look at the page. Note which colour does which job.
-- From a PDF: read the pages on colour and type.
+- From a website: read its CSS for font families and colors, and look at the page. Note which color does which job.
+- From a PDF: read the pages on color and type.
 
-Check that you may use the fonts. Give the brand's colours meanings in this deck, as in the direction step, and check their contrast.
+Check that you may use the fonts. Give the brand's colors meanings in this deck, as in the direction step, and check their contrast.

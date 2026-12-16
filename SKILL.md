@@ -7,7 +7,7 @@ description: Make a presentation as a single HTML file, with PDF and PowerPoint 
 
 You will make a slide deck that looks as if it was designed for this one subject.
 
-There are no themes to choose from. Decks picked from a theme list look alike: the same left-aligned title, three bullets, one giant number, and a button, in different colours. What makes a deck look designed is an idea that only its subject could have. Step 3 is how you find one. Do not skip it, and do not start with colours or fonts.
+There are no themes to choose from. Decks picked from a theme list look alike: the same left-aligned title, three bullets, one giant number, and a button, in different colors. What makes a deck look designed is an idea that only its subject could have. Step 3 is how you find one. Do not skip it, and do not start with colors or fonts.
 
 Work through the steps in order. Read each reference when you reach its step.
 
@@ -20,7 +20,7 @@ Write these down in a few lines. Take what the user told you, look up what you c
 - How long is it? Assume about one slide a minute if nobody says.
 - What material is real: documents, data, quotes, photos, a brand. If they gave you a `.pptx` or a brand, see `references/export.md` for import.
 
-If the user has a brand, use its fonts and colours. You still need step 3. A brand tells you the materials, and it does not tell you the idea.
+If the user has a brand, use its fonts and colors. You still need step 3. A brand tells you the materials, and it does not tell you the idea.
 
 ## 2. Story
 
@@ -28,7 +28,7 @@ Read `references/story.md`. Write the outline as a list of sentences, one per sl
 
 ## 3. Direction
 
-Read `references/direction.md` and do the whole exercise. You finish with a direction sheet: the idea, what it does on each slide, where it sits and how much it fills, the typeface, what each colour means, and where the big moment is.
+Read `references/direction.md` and do the whole exercise. You finish with a direction sheet: the idea, what it does on each slide, where it sits and how much it fills, the typeface, what each color means, and where the big moment is.
 
 Show the user the direction sheet and the outline together, and wait for a reply if they are there to give one. If they are not, write what you assumed at the end of the direction sheet, go on, and repeat it when you hand over.
 
@@ -36,7 +36,7 @@ Show the user the direction sheet and the outline together, and wait for a reply
 
 Read `references/build.md`. Copy `templates/deck.html`, which has the canvas, navigation, notes, and print styles, and no styling.
 
-Build three slides first: the opening, the one with the most content, and the one with the big moment. Look at them as pictures. If the idea is weak in these three, go back to step 3 now. Changing the colours will not save it.
+Build three slides first: the opening, the one with the most content, and the one with the big moment. Look at them as pictures. If the idea is weak in these three, go back to step 3 now. Changing the colors will not save it.
 
 Then build the rest.
 

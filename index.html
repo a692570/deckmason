@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..900&display=swap">
 <style>
-/* Slides are the bricks and sand is the mortar. Terracotta is DeckMason speaking. Every other colour on the page comes from a deck. */
+/* Slides are the bricks and sand is the mortar. Terracotta is DeckMason speaking. Every other color on the page comes from a deck. */
 :root { --brick: #b8481f; --mortar: #efe6d6; --pale: #fbf6ec; --ink: #241f1a; --gap: clamp(6px, .8vw, 14px); --side: clamp(20px, 5vw, 80px); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -76,7 +76,7 @@ footer a:focus-visible { outline-color: var(--pale); }
 <header class="top">
   <nav aria-label="Page"><b>DeckMason</b><a href="#decks">Decks</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="https://github.com/a692570/deckmason">GitHub</a></nav>
   <h1>Slides designed around your subject</h1>
-  <p>DeckMason is a free skill for coding agents. Before it picks a colour, your agent has to find an idea in your material that would make no sense in anyone else’s deck. Then it builds the slides, looks at them, and fixes them.</p>
+  <p>Ask a coding agent for slides and you usually get a title, three cards, and one giant number. DeckMason used to have 31 themes, and the decks still looked alike. So I deleted the themes. Now your agent has to find an idea in your subject before it designs anything.</p>
   <div class="run"><code>npx github:a692570/deckmason init</code><button type="button" hidden>Copy</button></div>
 </header>
 <main>
@@ -89,15 +89,15 @@ footer a:focus-visible { outline-color: var(--pale); }
   </div>
 
   <section id="decks">
-    <h2>Three decks, one skill</h2>
-    <p>Each was made by an agent following the skill. The facts come from published sources, which are listed in the speaker notes. Press N in a deck to read them.</p>
+    <h2>Three decks it made</h2>
+    <p>An agent made all three with this skill. The sources are in the speaker notes. Press N to see them.</p>
     <article>
       <div class="pics"><a href="examples/passwords.html#3"><img src="assets/slides/passwords-3.webp" width="960" height="540" alt="Slide 3: Guess the next password" loading=lazy></a><a href="examples/passwords.html#1"><img src="assets/slides/passwords-1.webp" width="960" height="540" alt="Slide 1: Proposal" loading=lazy></a><a href="examples/passwords.html#8"><img src="assets/slides/passwords-8.webp" width="960" height="540" alt="Slide 8: Decision" loading=lazy></a></div>
       <div class="about">
         <h3>Stop making people change passwords every 90 days</h3>
-        <p>A decision for a leadership team, about a subject with nothing to photograph.</p>
-        <p><b>The idea.</b> The same example password comes back on every slide, changed the way people change them. By the third slide the audience can guess the next one, which is the argument.</p>
-        <p><b>What the colours mean.</b> Each slide is 90 days after the last, so the colour is the season.</p>
+        <p>This one asks a leadership team for a decision, and there’s nothing to photograph. So it follows one password.</p>
+        <p>The password comes back on every slide with the small change people make when it expires. By the third slide you can guess the next one. So can a hacker.</p>
+        <p>Each slide is 90 days later, so the colors are the seasons.</p>
         <p><a href="examples/passwords.html">Open all 8 slides</a></p>
       </div>
     </article>
@@ -105,9 +105,9 @@ footer a:focus-visible { outline-color: var(--pale); }
       <div class="pics"><a href="examples/bees.html#1"><img src="assets/slides/bees-1.webp" width="960" height="540" alt="Slide 1: How a bee tells the others where to go" loading=lazy></a><a href="examples/bees.html#4"><img src="assets/slides/bees-4.webp" width="960" height="540" alt="Slide 4: 40° left of up means 40° left of the sun" loading=lazy></a><a href="examples/bees.html#7"><img src="assets/slides/bees-7.webp" width="960" height="540" alt="Slide 7: The test, part one" loading=lazy></a></div>
       <div class="about">
         <h3>How a bee tells the others where to go</h3>
-        <p>A talk for a school or a museum, from Karl von Frisch’s Nobel lecture.</p>
-        <p><b>The idea.</b> A line leaves the hive at the angle being described, because a dancing bee turns a direction into an angle. The two dances on the distance slide take as long to draw as the real ones last.</p>
-        <p><b>What the colours mean.</b> Yellow is inside the hive. Green is outside in the field. Red is the sun.</p>
+        <p>Bees dance to tell each other where the food is. The angle gives the direction, and the length of the dance gives the distance. The slides are drawn the same way.</p>
+        <p>Food 200 meters away gets half a second of waggling. Food 4,500 meters away gets four seconds, and the slide makes you wait for it.</p>
+        <p>Yellow is inside the hive. Green is outside.</p>
         <p><a href="examples/bees.html">Open all 9 slides</a></p>
       </div>
     </article>
@@ -115,9 +115,9 @@ footer a:focus-visible { outline-color: var(--pale); }
       <div class="pics"><a href="examples/apollo.html#2"><img src="assets/slides/apollo-2.webp" width="960" height="540" alt="Slide 2: The first alarm" loading=lazy></a><a href="examples/apollo.html#7"><img src="assets/slides/apollo-7.webp" width="960" height="540" alt="Slide 7: Touchdown" loading=lazy></a><a href="examples/apollo.html#6"><img src="assets/slides/apollo-6.webp" width="960" height="540" alt="Slide 6: All five alarms" loading=lazy></a></div>
       <div class="about">
         <h3>Apollo 11’s computer ran out of time five times on the way down</h3>
-        <p>A talk for engineers, in the crew’s own words.</p>
-        <p><b>The idea.</b> The Moon is drawn at its true distance at each moment, at 50 feet to the pixel, so the ground rises until it fills the slide.</p>
-        <p><b>What the colours mean.</b> Yellow is the crew speaking, blue is Houston, and green is the computer.</p>
+        <p>The crew got five computer alarms on the way down and landed anyway. This is a talk for engineers about why that worked.</p>
+        <p>The Moon is drawn at its true distance, so it keeps rising until it fills the slide.</p>
+        <p>Yellow is the crew, blue is Houston, and green is the computer.</p>
         <p><a href="examples/apollo.html">Open all 8 slides</a></p>
       </div>
     </article>
@@ -126,44 +126,44 @@ footer a:focus-visible { outline-color: var(--pale); }
   <section id="how" class="steps">
     <h2>What your agent does</h2>
     <ol>
-      <li><b>Writes the argument</b><span>One claim per slide, conclusion first, with a source for every fact. It may not invent numbers, quotes, or customers.</span></li>
-      <li><b>Finds the idea</b><span>It lists the objects, measures, places, behaviour, and words that belong to your subject, writes three ideas from them, and drops any that would work just as well for something else.</span></li>
-      <li><b>Plans the slides</b><span>Where the idea sits on each slide, which typeface suits the subject, and what each colour means. You see the plan before it builds.</span></li>
-      <li><b>Builds and looks</b><span>It takes a picture of every slide, measures what can be measured, and fixes what it finds.</span></li>
-      <li><b>Hands it over</b><span>One HTML file that works offline, with speaker notes. PDF and PowerPoint if you want them.</span></li>
+      <li><b>Writes the argument</b><span>One point per slide, with a source for every fact. It isn’t allowed to make up numbers, quotes, or customers.</span></li>
+      <li><b>Finds the idea</b><span>It lists what’s specific to your subject, comes up with three ideas, and throws out any that would work just as well for something else.</span></li>
+      <li><b>Shows you the plan</b><span>You see the outline, the typeface, and what each color stands for before it builds. This is the best time to push back.</span></li>
+      <li><b>Builds and checks</b><span>It takes a picture of every slide, looks at it, and fixes what’s broken.</span></li>
+      <li><b>Hands it over</b><span>You get one HTML file with speaker notes, and it works offline. It can make a PDF or a PowerPoint file too.</span></li>
     </ol>
   </section>
 
   <section>
     <h2>What the checker catches</h2>
-    <p>Agents often say a slide looks fine without looking. This script opens the deck in a real browser and measures it. Here is what it said about an early draft of the bee deck:</p>
+    <p>Agents will tell you a slide looks fine without looking at it. So DeckMason opens the deck in a real browser and measures it. Here’s what it found in an early draft of the bee deck:</p>
 <pre tabindex="0">FAIL  slide 1: contrast 1.8:1, needs 3:1: "where to go"
 FAIL  slide 8: contrast 1.7:1, needs 3:1: "He stood it up again, and within"
 FAIL  slide 8: contrast 1.5:1, needs 3:1: "minutes they flew the right way"
 FAIL  slide 9: text overlaps: "food?" and "She waggles for four seconds, "</pre>
-    <p>It also fails text that is cut off or too small, slides that keep the same layout, plain backgrounds nobody gave a reason for, and decks that break without JavaScript. It cannot tell whether a deck is good. Someone still has to look.</p>
+    <p>It also catches text that’s cut off or too small, and slides that keep repeating one layout. It can’t tell you if the deck is any good. You still have to look.</p>
   </section>
 
   <section id="questions">
     <h2>Questions</h2>
     <div class="two">
-      <div><h3>Which agents does it work with?</h3><p>It has been tested with Claude Code. It is plain Markdown and Python, so any agent that can read files and run commands should be able to follow it.</p></div>
-      <div><h3>Can I edit the PowerPoint?</h3><p>You choose. One version is an exact picture of each slide. The other has real text boxes over a picture, and needs the deck’s fonts installed.</p></div>
-      <div><h3>Can I start from a PowerPoint file?</h3><p>Yes. It reads the text, tables, pictures, notes, and theme colours. It cannot read charts or SmartArt, and it tells you when it skips one.</p></div>
-      <div><h3>Can it use our brand?</h3><p>Yes. Give your agent a PowerPoint file, your website, or your guidelines. It keeps your fonts and colours and still has to find an idea.</p></div>
-      <div><h3>What do I need?</h3><p>A coding agent, Python 3, and Chrome, Edge, or Chromium. The scripts use three Python packages. DeckMason needs no account or API key of its own.</p></div>
-      <div><h3>What happened to the themes?</h3><p>Version 0.1 had 31. Decks made from them looked alike, so they are gone.</p></div>
+      <div><h3>Which agents does it work with?</h3><p>It’s been tested with Claude Code. It’s plain Markdown and Python, so any agent that can read files and run commands should manage.</p></div>
+      <div><h3>Can I edit the PowerPoint?</h3><p>Yes, if you ask for the editable version. You can change the text, but the shapes are part of a picture, and you’ll need the deck’s fonts installed. Neither version has been tested in PowerPoint, Keynote, or Google Slides yet.</p></div>
+      <div><h3>Can I start from an old PowerPoint?</h3><p>Yes. It reads the text, tables, pictures, notes, and colors. It can’t read charts or SmartArt, and it tells you what it skipped.</p></div>
+      <div><h3>Can it use our brand?</h3><p>Yes. Give it your website, your guidelines, or an old deck. It keeps your fonts and colors, but it still has to come up with an idea.</p></div>
+      <div><h3>What do I need?</h3><p>A coding agent, Python 3, and Chrome or Edge. The scripts use three Python packages. You don’t need an account or an API key for DeckMason.</p></div>
+      <div><h3>Will it make things up?</h3><p>It’s told not to, and it has to write down where each fact came from. Check them anyway.</p></div>
     </div>
   </section>
 
   <section class="steps">
     <h2>Install it</h2>
-    <p>This copies the skill to <code>~/.claude/skills/deckmason</code>. Add a folder name to put it somewhere else.</p>
+    <p>This puts the skill in <code>~/.claude/skills/deckmason</code>. Add a folder name if you want it somewhere else.</p>
     <div class="run"><code>npx github:a692570/deckmason init</code><button type="button" hidden>Copy</button></div>
-    <p>Then ask your agent for a deck, and tell it the subject and who will be watching.</p>
+    <p>Then tell your agent what the deck is about and who’s going to see it.</p>
   </section>
 </main>
-<footer><span>DeckMason is free under the MIT licence</span><a href="https://github.com/a692570/deckmason">GitHub</a><a href="https://github.com/a692570/deckmason/blob/main/CONTRIBUTING.md">Contributing</a></footer>
+<footer><span>DeckMason is free, under the MIT license</span><a href="https://github.com/a692570/deckmason">GitHub</a><a href="https://github.com/a692570/deckmason/blob/main/CONTRIBUTING.md">Contributing</a></footer>
 <script>
 document.querySelectorAll('.run button').forEach(b => {
   if (!navigator.clipboard) return;

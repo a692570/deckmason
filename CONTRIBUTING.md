@@ -8,7 +8,7 @@ The best contribution is a deck that the skill made badly, with the prompt you u
 - Try it with a small model as well as a large one. If a small model misreads a line, the line is the problem.
 - Replace text where you can. The skill works because an agent can read all of it.
 - Do not add themes, palettes, or starter layouts. They bring back the sameness this version removed.
-- Choose examples that cannot be copied into someone's deck. In one trial, a model used the colours from an example sentence.
+- Choose examples that cannot be copied into someone's deck. In one trial, a model used the colors from an example sentence.
 
 ## Changing the scripts
 
@@ -29,4 +29,4 @@ There is room for a few, so a new one has to show something the others do not. I
 
 Use plain words and short sentences. Do not use long dashes, slogans, or company names that readers would take as endorsements.
 
-Contributions are under the MIT licence.
+Contributions are under the MIT license.

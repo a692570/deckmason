@@ -34,7 +34,7 @@ Before you write a full slide, add up the heights: lines times size times line h
 
 - The first thing people see should be the point of the slide.
 - Give every group a plain label, and make every item say what it is.
-- Keep a colour's meaning the same on every slide, and label it the first time it appears.
+- Keep a color's meaning the same on every slide, and label it the first time it appears.
 - If something is an example, say so on the slide.
 
 ## Pictures
@@ -57,4 +57,4 @@ Leave it out unless it explains something: where a thing came from, what changed
 
 - Text needs contrast of 4.5 to 1, or 3 to 1 from 32px.
 - Pictures that carry information need alt text. Mark shapes that only decorate with `aria-hidden="true"`.
-- Put headings in `h1` or `h2`, and never let colour alone carry the meaning.
+- Put headings in `h1` or `h2`, and never let color alone carry the meaning.

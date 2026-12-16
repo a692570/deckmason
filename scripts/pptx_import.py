@@ -3,8 +3,8 @@
 
     python3 scripts/pptx_import.py old.pptx [-o old.json]
 
-Writes titles, text with indent levels, tables, speaker notes, background colour,
-theme colours, and theme fonts. Saves pictures to a folder named after the output
+Writes titles, text with indent levels, tables, speaker notes, background color,
+theme colors, and theme fonts. Saves pictures to a folder named after the output
 file, such as old-images/. Goes inside groups. Prints a warning and adds an entry to
 "not_read" for anything it cannot extract, such as charts and SmartArt.
 

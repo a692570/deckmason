@@ -2,33 +2,35 @@
 
 A skill that makes your coding agent design slides around their subject.
 
-Ask an agent for a deck and you usually get the same one: a title on the left, three cards, a giant number, and a button. DeckMason gives the agent a different job. Before it picks a colour or a font, it has to find an idea in your material that would make no sense in anyone else's deck. Then it builds the slides, takes pictures of them, measures them, and fixes what it finds.
+Ask a coding agent for slides and you usually get the same deck: a title on the left, three cards, and one giant number. DeckMason used to have 31 themes, and the decks still looked alike. So I deleted the themes.
 
-You get one HTML file that works offline, with speaker notes. It can also export PDF and PowerPoint.
+Now your agent has to find an idea in your subject before it picks a color or a font. If the idea would work just as well for something else, it has to find another one. Then it builds the slides, looks at them, and fixes what's broken.
+
+You get one HTML file with speaker notes, and it works offline. It can make a PDF or a PowerPoint file too.
 
 [See the example decks](https://a692570.github.io/deckmason/)
 
 ## Examples
 
-An agent made each of these by following the skill. The speaker notes list a source for the facts. Press N in a deck to read them.
+An agent made all three with this skill. The sources are in the speaker notes. Press N to see them.
 
 ### Stop making people change passwords every 90 days
 
-[Open the deck](https://a692570.github.io/deckmason/examples/passwords.html). It is a decision for a leadership team, about a subject with nothing to photograph. The same example password comes back on every slide, changed the way people change them, so the audience can guess the next one. Each slide is 90 days after the last, and the colour is the season.
+[Open the deck](https://a692570.github.io/deckmason/examples/passwords.html). It asks a leadership team for a decision, and there's nothing to photograph, so it follows one password. The password comes back on every slide with the small change people make when it expires. By the third slide you can guess the next one. So can a hacker.
 
 ![Eight slides in orange, blue, green, and yellow, with passwords such as Autumn2024! set very large](assets/passwords.webp)
 
 ### How a bee tells the others where to go
 
-[Open the deck](https://a692570.github.io/deckmason/examples/bees.html). It is a talk for a school or a museum. A line leaves the hive at the angle being described, because a dancing bee turns a direction into an angle. Yellow is inside the hive and green is outside.
+[Open the deck](https://a692570.github.io/deckmason/examples/bees.html). Bees dance to tell each other where the food is. The angle gives the direction, and the length of the dance gives the distance. The slides are drawn the same way. Yellow is inside the hive and green is outside.
 
 ![Nine slides in yellow and green, with thick wavy lines at different angles](assets/bees.webp)
 
 ### Apollo 11's computer ran out of time five times on the way down
 
-[Open the deck](https://a692570.github.io/deckmason/examples/apollo.html). It is a talk for engineers. The Moon is drawn at its true distance at each moment of the landing, so the ground rises until it fills the slide. Colours show who is speaking.
+[Open the deck](https://a692570.github.io/deckmason/examples/apollo.html). The crew got five computer alarms on the way down and landed anyway. This is a talk for engineers about why that worked. The Moon is drawn at its true distance, so it keeps rising until it fills the slide.
 
-![Eight slides where a grey lunar surface rises from the bottom edge to fill the frame](assets/apollo.webp)
+![Eight slides where a gray lunar surface rises from the bottom edge to fill the frame](assets/apollo.webp)
 
 ## Install
 
@@ -36,7 +38,7 @@ An agent made each of these by following the skill. The speaker notes list a sou
 npx github:a692570/deckmason init
 ```
 
-This copies the skill to `~/.claude/skills/deckmason`, where Claude Code finds it. For another agent, or to keep it in a project, add a folder:
+This puts the skill in `~/.claude/skills/deckmason`, where Claude Code looks for it. If you use another agent, or want it inside a project, add a folder name:
 
 ```bash
 npx github:a692570/deckmason init ./deckmason
@@ -51,18 +53,18 @@ pip install playwright python-pptx pillow
 playwright install chromium   # skip this if you have Chrome or Edge
 ```
 
-DeckMason needs no account or API key of its own. It has been tested with Claude Code. It is plain Markdown and Python, so any agent that can read files and run commands should be able to follow it.
+You don't need an account or an API key for DeckMason. It's been tested with Claude Code. It's plain Markdown and Python, so any agent that can read files and run commands should manage.
 
 ## Use
 
-Tell your agent the subject and who will be watching:
+Tell your agent what the deck is about and who's going to see it:
 
 - "Make a 10-slide deck asking our trustees to stop accepting furniture. Here are last year's figures."
 - "Turn these notes into a 15-minute talk for engineers."
 - "Rebuild `old-deck.pptx`. Keep every number."
-- "Make a deck about our launch using the fonts and colours from our website."
+- "Make a deck about our launch using the fonts and colors from our website."
 
-It will show you the outline and the idea before it builds. That is the best moment to push back.
+It shows you the outline and the idea before it builds. That's the best time to push back.
 
 ## Commands
 
@@ -76,15 +78,16 @@ Your agent runs these, and you can run them yourself.
 | `python3 scripts/deck.py pdf deck.html` | Makes a PDF with one page per slide |
 | `python3 scripts/deck.py pptx deck.html` | Makes a PowerPoint file with an exact picture of each slide, plus notes |
 | `python3 scripts/deck.py pptx deck.html --editable` | Makes a PowerPoint file with real text boxes over a picture |
-| `python3 scripts/pptx_import.py old.pptx` | Reads text, tables, pictures, notes, and theme colours into JSON |
+| `python3 scripts/pptx_import.py old.pptx` | Reads text, tables, pictures, notes, and theme colors into JSON |
 
 ## Limits
 
-- The checker measures. It cannot tell you whether a deck is good, and it does not notice text running into a drawing. Someone has to look.
+- Exported files haven't been tested in PowerPoint, Keynote, or Google Slides yet.
+- The checker can't tell you if a deck is any good, and it won't notice text running into a drawing. You still have to look.
 - In the editable PowerPoint version, rotated text, text inside drawings, and shapes stay in the background picture. The deck's fonts must be installed on the computer that opens it.
 - PDF and PowerPoint files have no motion.
-- Import cannot read charts or SmartArt. It tells you what it skipped.
-- A stronger model has better ideas. In our trials a small model found usable ideas and laid them out less boldly.
+- It can't import charts or SmartArt. It tells you what it skipped.
+- A stronger model makes a better deck. In our trials a small one found good ideas and laid them out timidly.
 
 ## What is in here
 
@@ -97,10 +100,10 @@ Your agent runs these, and you can run them yourself.
 | `examples/` | The three decks |
 | `tests/` | `python3 -m unittest discover tests` |
 
-Version 0.1 had 31 themes, which are gone because decks made from them looked alike. [CONTRIBUTING.md](CONTRIBUTING.md) explains what would help now.
+Want to help? [CONTRIBUTING.md](CONTRIBUTING.md) says what's useful now.
 
-## Licence and credits
+## License and credits
 
-DeckMason is under the [MIT licence](LICENSE).
+DeckMason is under the [MIT license](LICENSE).
 
 The example decks contain parts of three typefaces under the SIL Open Font License 1.1: [Martian Mono](https://github.com/evilmartians/mono), [Grandstander](https://github.com/Etcetera-Type-Co/Grandstander), and [Jost](https://github.com/indestructible-type/Jost). The lunar surface is NASA photograph [AS11-37-5437](https://images.nasa.gov/details/as11-37-5437), printed as dots. NASA does not endorse this project.

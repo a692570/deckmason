@@ -1,7 +1,7 @@
 {
   "name": "deckmason",
-  "version": "0.1.0",
-  "description": "AI Presentation Skill for Coding Agents",
+  "version": "0.2.0",
+  "description": "A skill that teaches coding agents to design a slide deck around its subject, then check it and export it to PDF and PowerPoint",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -22,14 +22,13 @@
   },
   "files": [
     "SKILL.md",
-    "STYLE_PRESETS.md",
     "AGENTS.md",
-    "scripts/",
     "references/",
-    "examples/",
-    "demo/"
+    "templates/",
+    "scripts/",
+    "examples/"
   ],
   "engines": {
-    "node": ">=12.0.0"
+    "node": ">=18"
   }
 }

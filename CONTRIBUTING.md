@@ -1,51 +1,32 @@
-# Contributing to DeckMason
+# Contributing
 
-Thanks for your interest in contributing! DeckMason is an open-source AI presentation skill. Here's how to help.
+The best contribution is a deck that the skill made badly, with the prompt you used. Open an issue with the contact sheet from `scripts/deck.py shots` and the direction sheet if there is one.
 
-## Ways to contribute
+## Changing the guidance
 
-- **New themes**: add a preset to `STYLE_PRESETS.md` with full CSS, font sources, and a mood-to-preset mapping entry
-- **Better export scripts**: improve `scripts/pptx_export.py` or add new export paths
-- **Workflow improvements**: propose changes to `SKILL.md` that make decks better
-- **Bug fixes**: fix issues in the export script or CSS presets
-- **Documentation**: improve README, examples, or add platform-specific guides
+- Say which bad result the change prevents, and show a deck made before and after it.
+- Try it with a small model as well as a large one. If a small model misreads a line, the line is the problem.
+- Replace text where you can. The skill works because an agent can read all of it.
+- Do not add themes, palettes, or starter layouts. They bring back the sameness this version removed.
+- Choose examples that cannot be copied into someone's deck. In one trial, a model used the colours from an example sentence.
 
-## How to add a new theme
+## Changing the scripts
 
-1. Pick a name that describes the aesthetic, not the use case (e.g., "Cobalt Grid" not "Tech Pitch")
-2. Define the full CSS token set in `:root` (backgrounds, text, accents, fonts, spacing)
-3. Specify display font, body font, and mono font with their sources (Google Fonts, Fontshare)
-4. List signature elements and animation style
-5. Add a "when to use" section
-6. Add an entry to the mood-to-preset mapping table
-7. Test by generating a 3-slide preview deck using the theme
+- Add a test in `tests/test_scripts.py` and run `python3 -m unittest discover tests`.
+- `deckmason-cli.js` uses only the Node standard library. The Python scripts use Playwright, python-pptx, and Pillow.
+- Open exported PowerPoint files in a real application. Some faults only show up there.
 
-## How to propose workflow changes
+## Adding an example deck
 
-1. Open an issue describing the problem and proposed solution
-2. Reference which phase or section of `SKILL.md` is affected
-3. If the change adds a new rule, explain what failure mode it prevents
-4. If the change adds a new mode, explain when it should activate and when to skip it
+There is room for a few, so a new one has to show something the others do not. It needs:
 
-## Pull request checklist
+- a subject, idea, typeface, and layout unlike the existing decks
+- checkable facts, with sources in the speaker notes
+- fonts and pictures that may be redistributed, credited in the README
+- a clean result from `scripts/deck.py check`
 
-- [ ] No company names, brand-specific content, or internal path references
-- [ ] No em dashes (use comma, colon, or rewrite)
-- [ ] New themes include full CSS with font sources
-- [ ] New rules include what failure mode they prevent
-- [ ] README.md updated if new capabilities or themes were added
-- [ ] MAINTAINER.md updated with sync date if porting from a canonical skill
-- [ ] Tested by generating at least one deck using the change
+## Writing
 
-## Style conventions
+Use plain words and short sentences. Do not use long dashes, slogans, or company names that readers would take as endorsements.
 
-- Use sentence case for slide headings (assertion sentences, not title labels)
-- One idea per rule or section
-- No em dashes in any file
-- No emoji unless explicitly requested
-- Reference GitHub repos as `owner/repo` (e.g., `zarazhangrui/beautiful-html-templates`)
-- Attribute borrowed patterns: "Adapted from [source]"
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the MIT License.
+Contributions are under the MIT licence.

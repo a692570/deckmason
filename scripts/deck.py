@@ -435,7 +435,8 @@ def main():
     for name, run in (("shots", cmd_shots), ("check", cmd_check), ("pdf", cmd_pdf), ("pptx", cmd_pptx), ("inline", cmd_inline)):
         p = sub.add_parser(name)
         p.add_argument("deck")
-        p.add_argument("-o", "--out")
+        if name != "check":
+            p.add_argument("-o", "--out")
         p.set_defaults(run=run)
         if name == "pptx":
             p.add_argument("--editable", action="store_true")

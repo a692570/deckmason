@@ -30,7 +30,7 @@ Read `references/story.md`. Write the outline as a list of sentences, one per sl
 
 Read `references/direction.md` and do the whole exercise. You finish with a direction sheet: the idea, what it does on each slide, where it sits and how much it fills, the typeface, what each colour means, and where the big moment is.
 
-Show the user the direction sheet and the outline together, and wait for a reply if they are there to give one. If they are not, say what you assumed and go on.
+Show the user the direction sheet and the outline together, and wait for a reply if they are there to give one. If they are not, write what you assumed at the end of the direction sheet, go on, and repeat it when you hand over.
 
 ## 4. Build
 

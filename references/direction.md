@@ -99,6 +99,7 @@ Colours: X means ... / Y means ... / text is ...
 Big moment: slide N, what happens
 Asset problem and how the style uses it: (for example, photos too small, so print them as dots)
 We will not: (three things this deck could easily fall into)
+Assumed: (anything you decided because nobody was there to ask)
 ```
 
 ## Signs that a deck was not designed

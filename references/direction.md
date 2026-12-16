@@ -35,7 +35,7 @@ Your three ideas must come from three different rows of the table. For each one,
 Drop an idea if it fails any of these.
 
 1. **Swap.** Replace the subject with a different one. If the idea still works, it belongs to neither.
-2. **States.** Write down what the idea looks like on each slide in your outline. You need at least four clearly different states. In a deck of seven slides or fewer, every slide needs its own. "Same as before" on more than a third of the slides is a fail.
+2. **States.** Write down what the idea looks like on each slide in your outline. You need at least four clearly different states. In a deck of seven slides or fewer, every slide needs its own. If the shape is identical on two slides, that is one state, whatever sits beside it. "Same as before" on more than a third of the slides is a fail.
 3. **Work.** Say what the viewer learns from it without reading. It should show an amount, a position, a change, or a cause.
 4. **Reach.** Can you build it well with type, flat shapes, simple drawn geometry, real data, or pictures you may use? If it needs an illustration you cannot make, find another way to show it.
 5. **First thought.** Write down what most people would do for this subject. If your idea is that, keep looking.

@@ -152,7 +152,7 @@ def read_shape(shape, slide_data, image_dir):
 
     if not shape.has_text_frame:
         if shape.shape_type not in (MSO_SHAPE_TYPE.LINE, MSO_SHAPE_TYPE.FREEFORM):
-            kind = str(shape.shape_type).split(" ")[0].lower()
+            kind = str(shape.shape_type).split(" ")[0].lower() if shape.shape_type else "diagram or embedded object"
             print("  WARNING: slide {}: could not read a {} named {!r}".format(number, kind, shape.name), file=sys.stderr)
             slide_data["not_read"].append("{}: {}".format(kind, shape.name))
         return

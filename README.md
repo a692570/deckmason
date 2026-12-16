@@ -8,6 +8,8 @@ You get one HTML file with speaker notes, and it works offline. You can also exp
 
 [See the example decks](https://a692570.github.io/deckmason/)
 
+Made by [Abhishek Sharma](https://abhisheksharma.si/).
+
 ## Examples
 
 Open one and use the arrow keys to move through it. Press N for the speaker notes.
@@ -104,4 +106,4 @@ Want to help? [CONTRIBUTING.md](CONTRIBUTING.md) says what's useful now.
 
 DeckMason is under the [MIT license](LICENSE).
 
-The example decks contain parts of three typefaces under the SIL Open Font License 1.1: [Martian Mono](https://github.com/evilmartians/mono), [Grandstander](https://github.com/Etcetera-Type-Co/Grandstander), and [Jost](https://github.com/indestructible-type/Jost). The lunar surface is NASA photograph [AS11-37-5437](https://images.nasa.gov/details/as11-37-5437), printed as dots. NASA does not endorse this project.
+The example decks contain parts of three typefaces under the SIL Open Font License 1.1: [Martian Mono](https://github.com/evilmartians/mono), [Grandstander](https://github.com/Etcetera-Type-Co/Grandstander), and [Jost](https://github.com/indestructible-type/Jost). The lunar surface is NASA photograph [AS11-37-5437](https://images.nasa.gov/details/as11-37-5437), printed as dots. NASA does not endorse this project. The portrait of Abhishek on the landing page is not covered by the license.

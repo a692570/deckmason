@@ -34,7 +34,8 @@ code { font: inherit; font-weight: 600; }
 .top { background: var(--brick); color: var(--pale); padding: 22px var(--side) clamp(36px, 3.6vw, 56px); }
 .top a:focus-visible, .top button:focus-visible { outline-color: var(--pale); }
 nav { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; font-weight: 600; }
-nav b { font-size: 22px; font-weight: 850; letter-spacing: -.05em; margin-right: auto; }
+nav b { font-size: 22px; font-weight: 850; letter-spacing: -.05em; }
+nav .name { margin-right: auto; } .name a { margin-left: 6px; font-weight: 500; }
 h1 { font-size: clamp(42px, 7.2vw, 118px); line-height: .95; max-width: 20ch; margin: clamp(36px, 4.4vw, 64px) 0 24px; }
 .top > p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; max-width: 72ch; }
 .run { display: flex; width: fit-content; max-width: 100%; margin-top: 30px; background: var(--ink); color: var(--pale); }
@@ -57,24 +58,33 @@ article { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
 .steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px clamp(24px, 4vw, 64px); padding: 24px 0; border-top: 3px solid var(--pale); }
 .steps li b { font-size: clamp(22px, 2.2vw, 32px); font-weight: 850; letter-spacing: -.05em; line-height: 1.1; }
 .steps li span { max-width: 62ch; }
-pre { margin-top: 32px; background: var(--ink); color: var(--pale); padding: 24px; overflow-x: auto; font: 500 15px/1.7 "Geist Mono", ui-monospace, Menlo, monospace; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); margin-top: clamp(32px, 4vw, 56px); }
 .two p { margin-top: 10px; max-width: 56ch; }
 .two h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.04em; }
+/* Marigold and the dotted head belong to abhisheksharma.si, so this band looks like the place it links to */
+.maker { background: #f4b52e; color: #17120e; padding-block: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 34vw, 500px); gap: 24px clamp(24px, 5vw, 80px); align-items: end; }
+.maker > div { align-self: center; padding: clamp(56px, 7vw, 110px) 0; }
+.maker p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; margin-top: 20px; max-width: 46ch; }
+.maker .links { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; font-weight: 700; margin-top: 30px; }
+.maker .main { background: #17120e; color: #f4b52e; padding: 14px 20px; text-decoration: none; }
+.maker .main:hover { background: var(--pale); color: #17120e; }
+.head { position: relative; display: block; text-decoration: none; }
+.head span { position: absolute; right: 0; top: 4%; background: #17120e; color: #f4b52e; font-weight: 700; padding: 6px 12px; transform: rotate(-4deg); }
 footer { background: var(--ink); color: var(--pale); padding: 40px var(--side); display: flex; flex-wrap: wrap; gap: 10px 32px; }
 footer span { margin-right: auto; }
 footer a:focus-visible { outline-color: var(--pale); }
 @media (max-width: 760px) {
   .course a { width: 58vw; } .course { margin-left: -8vw; } .course:nth-child(even) { margin-left: -37vw; }
   article, .steps li, .two { grid-template-columns: minmax(0, 1fr); }
-  nav b { width: 100%; }
+  nav .name { width: 100%; }
+  .maker { grid-template-columns: minmax(0, 1fr); } .maker > div { padding-bottom: 0; } .maker .head { width: min(78vw, 340px); margin: 0 auto; }
   .run { flex-direction: column; width: 100%; } .run code { font-size: clamp(11px, 3.7vw, 17px); }
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <nav aria-label="Page"><b>DeckMason</b><a href="#decks">Decks</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="https://github.com/a692570/deckmason">GitHub</a></nav>
+  <nav aria-label="Page"><span class="name"><b>DeckMason</b> <a href="https://abhisheksharma.si/">by Abhishek Sharma</a></span><a href="#decks">Decks</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="https://github.com/a692570/deckmason">GitHub</a></nav>
   <h1>Slides designed around your subject</h1>
   <p>DeckMason is a free skill for coding agents like Claude Code. Tell it what your deck is about and who’s going to see it. It finds an idea that fits only your subject, and designs every slide around it.</p>
   <div class="run"><code>npx github:a692570/deckmason init</code><button type="button" hidden>Copy</button></div>
@@ -147,6 +157,14 @@ footer a:focus-visible { outline-color: var(--pale); }
     <p>This puts the skill in <code>~/.claude/skills/deckmason</code>. Add a folder name if you want it somewhere else.</p>
     <div class="run"><code>npx github:a692570/deckmason init</code><button type="button" hidden>Copy</button></div>
     <p>Then tell your agent what the deck is about and who’s going to see it.</p>
+  </section>
+  <section class="maker" aria-labelledby="maker">
+    <div>
+      <h2 id="maker">Made by Abhishek Sharma</h2>
+      <p>I bring voice AI to market at Telnyx. Outside work, I build software I wish existed.</p>
+      <p class="links"><a class="main" href="https://abhisheksharma.si/">See what else I’ve made</a><a href="https://www.linkedin.com/in/absheksharma">Follow me on LinkedIn</a></p>
+    </div>
+    <a class="head" href="https://abhisheksharma.si/#thought-annoyance-is-an-underrated-product-roadmap"><img src="assets/abhishek.webp" width="840" height="840" loading="lazy" alt="Abhishek Sharma, printed as ink dots"><span>Click my head</span></a>
   </section>
 </main>
 <footer><span>DeckMason is free, under the MIT license</span><a href="https://github.com/a692570/deckmason">GitHub</a><a href="https://github.com/a692570/deckmason/blob/main/CONTRIBUTING.md">Contributing</a></footer>

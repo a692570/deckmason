@@ -1,198 +1,69 @@
-# DeckMason: AI Presentation Workflow
-
-Summary: Create production-quality HTML slide decks from a topic, document, or outline. This file is the entry point for the 6-phase workflow. Read this first, then load reference files on demand as you reach each phase. Do not load all reference files at once.
-
-Requires an AI coding agent with file system access: Claude Code, Cursor, Codex CLI, Windsurf, Aider, or any agent that can read files and run scripts.
-
-## Output Quality Standard
-
-Every presentation should feel like it belongs on a top-tier SaaS marketing page or editorial spread. Clean, confident, minimal, professional. No AI slop. No generic gradients. No filler copy. Copy reads like speech, not slogans: every line passes the bar test, would someone say this out loud (see Copy Voice Discipline in `references/quality-guardrails.md`).
-
+---
+name: deckmason
+description: Make a presentation as a single HTML file, with PDF and PowerPoint export. Use when the user asks for slides, a deck, a pitch, a talk, a keynote, or wants notes, a document, or a .pptx turned into a presentation.
 ---
 
-## Quick Start
+# DeckMason
 
-**For a new presentation:**
-```
-"Create a pitch deck about [topic]"
-"Make a presentation on [subject] for [audience]"
-```
+You will make a slide deck that looks as if it was designed for this one subject.
 
-**With your own content:**
-```
-"Turn these notes into slides: [paste content]"
-"Style this outline as a presentation"
-```
+There are no themes to choose from. Decks picked from a theme list look alike: the same left-aligned title, three bullets, one giant number, and a button, in different colours. What makes a deck look designed is an idea that only its subject could have. Step 3 is how you find one. Do not skip it, and do not start with colours or fonts.
 
-**With a brand:**
-```
-"Create a presentation using the brand from company-deck.pptx"
-"Match the style of https://linear.app for this pitch deck"
-```
+Work through the steps in order. Read each reference when you reach its step.
 
-**Import an existing PPTX:**
-```
-"Convert company-deck.pptx into an HTML presentation"
-```
+## 1. Brief
 
----
+Write these down in a few lines. Take what the user told you, look up what you can, and ask only about what would change the deck. Put your questions in one message.
 
-## Pre-Flight Scoping (before generating any deck)
+- Who is watching, what they already believe, and what they should do or think afterwards.
+- Is it presented live, read alone, or both? Live decks carry less text. Decks read alone must make sense without a speaker.
+- How long is it? Assume about one slide a minute if nobody says.
+- What material is real: documents, data, quotes, photos, a brand. If they gave you a `.pptx` or a brand, see `references/export.md` for import.
 
-Lock in the aesthetic direction before writing a single slide. Only skip a question if the user already gave an unambiguous answer. If you skip, restate the assumption explicitly.
+If the user has a brand, use its fonts and colours. You still need step 3. A brand tells you the materials, and it does not tell you the idea.
 
-### Step 0: Visual Preview (preferred path)
+## 2. Story
 
-Generate 3 quick visual preview slides using 3 different themes so the user can pick a direction visually:
+Read `references/story.md`. Write the outline as a list of sentences, one per slide, so that reading only the list makes the argument. Collect the facts and quotes with their sources now, because step 3 draws on them.
+
+## 3. Direction
+
+Read `references/direction.md` and do the whole exercise. You finish with a direction sheet of about ten lines: the idea, what it does on each slide, the typeface, what each colour means, and where the big moment is.
+
+Show the user the direction sheet and the outline together, and wait for a reply if they are there to give one. If they are not, say what you assumed and go on.
+
+## 4. Build
+
+Read `references/build.md`. Copy `templates/deck.html`, which has the canvas, navigation, notes, and print styles, and no styling.
+
+Build three slides first: the opening, the one with the most content, and the one with the big moment. Look at them as pictures. If the idea is weak in these three, go back to step 3 now. Changing the colours will not save it.
+
+Then build the rest.
+
+## 5. Look
 
 ```bash
-python3 scripts/preview_themes.py "Your Topic Here"
+python3 scripts/deck.py shots deck.html    # one PNG per slide and a contact sheet
+python3 scripts/deck.py check deck.html    # measures clipping, overlap, size, contrast, sameness
 ```
 
-This creates 3 single-slide HTML files in `previews/`:
-- `previews/preview-1-dark.html` (Deep Space theme)
-- `previews/preview-2-light.html` (Modern SaaS theme)
-- `previews/preview-3-bold.html` (Bold Signal theme)
+Fix every failure from `check`. Then open `sheet.png` and every slide at full size, and answer these in writing:
 
-Tell the user to open the 3 files and pick a direction. The chosen direction becomes the aesthetic direction (step 1), skipping the text-based proposal below.
+1. Cover the words. Could you still guess the subject?
+2. On each slide, what do you see first? Is it the point of the slide?
+3. Could you tell any two slides apart from across a room?
+4. Does every group have a plain label, and does every item say what it is?
+5. Which slide is weakest? Fix it, or cut it.
 
-### Step 1: Aesthetic direction (text fallback)
+Fix, take new pictures, and look again. Two rounds is normal. A deck you have not looked at is not finished.
 
-If the user prefers text, propose 3 visual directions tailored to THIS specific topic and audience. Not from a fixed preset list. Each option combines a vibe word + a concrete visual cue (palette, typography, motif) so the user can picture it. The three directions must feel meaningfully different from each other, not three flavors of the same idea. Mark one as recommended.
+## 6. Hand over
 
-For each direction, state the **color harmony** (monochromatic, analogous, complementary, split-complementary, triadic, neutral+accent), the **temperature** (warm, cool, neutral), and the **60-30-10 distribution** (which color is dominant, secondary, accent). This forces color decisions at the planning stage, not as an afterthought.
+Read `references/export.md` for PDF, PowerPoint, and a version that works offline. Tell the user where the files are, how to present (arrow keys, N for notes, F for full screen), which facts you checked and where, and anything you could not check.
 
-### Step 2: Page count
+## Always
 
-Offer brackets:
-- 3-5 slides: short / teaser
-- 6-10 slides: standard
-- 11-20 slides: deep dive
-- Custom: user specifies
-
-### Step 3: Text density per page
-
-One of four levels:
-- Minimal: one line or a big number
-- Light: heading + 2-3 bullets
-- Standard: heading + 4-5 bullets
-- Dense: multi-column or detailed reference content
-
-### Step 4: Motion
-
-Static, subtle live-review motion, or separate video asset. Choose static by default for PDF, PPTX, Google Slides, and read-ahead decks.
-
-For GSAP-powered animation patterns (fade-in-up, stagger-reveal, clip-path-reveal, scale-in, slide-in-left/right, blur-in), see `references/animation-patterns.md`. Use these when the user wants live HTML review or keynote-style playback.
-
-Only proceed to outline after these are locked.
-
----
-
-## The 6-Phase Workflow (Overview)
-
-Read this overview to understand the full pipeline. Load each reference file when you reach that phase.
-
-| Phase | Name | What happens | Reference file |
-|---|---|---|---|
-| Pre-Flight | Scoping | Visual preview or 4 text questions: aesthetic direction, page count, text density, motion | This file (above) |
-| 0 | Brief | Record the request, defaults, assumptions. Write a brief with audience, arc, ask, success. Also covers PPT import workflow. | `references/phase0-brief.md` |
-| 1 | Structure | Pyramid Principle, assertion-evidence headings, thesis, contrast beats, Product Design Layers | `references/phase1-structure.md` |
-| 2 | Outline | Page Type Taxonomy, 10 Editorial Layout Types, slide count scaling | `references/phase2-outline.md` |
-| 3 | HTML | Canvas Scale Architecture, Viewport Fitting, Vertical Budget Math, One Idea Per Slide, HTML structure, animation patterns, DOM rules, grid ratios | `references/phase3-html.md` |
-| 4 | Images | 7 named image roles, image type taxonomy, Image Slides Mode, Chart Anti-Patterns | `references/phase4-images.md` |
-| 5 | Polish | Page Rhythm, Font Hierarchy, Color Theory System, AI Tells, Industry Constraints, Voice Guidance, Designer's Eye Critique, Narrative Spine | `references/phase5-polish.md` |
-| 6 | Export | PPTX (python-pptx or pptxgenjs), PDF, Vercel deploy | `references/phase6-export.md` |
-
-### Specialized modes (load on demand)
-
-- **Cinematic Slide Mode**: 22-second film clip with 5 scenes for workflow demos
-- **Swiss International Strict Mode**: Vignelli-inspired ultra-clean grid design
-- **Editorial Web Deck Mode**: magazine-style keynote decks
-- **HTML Slide Template Library**: 32 production-quality templates from `beautiful-html-templates`
-- **Theme Variation Protocol**: 3 distinct visual directions before locking
-- **Design Philosophy School System**: 5 schools for vague briefs
-- **Speaker Notes Overlay**: N key toggle, auto-updating per slide
-- **Brand Import Workflow**: extract theme from PPTX, website URL, or brand guidelines PDF
-
-Full details for all specialized modes: `references/specialized-modes.md`
-
-### Quality guardrails (load before delivery)
-
-All quality guardrails, banned words, Copy Voice Discipline, Data Slop Rule, 30% Copy Cut Rule, Self-Check Before Delivery, troubleshooting, and requirements: `references/quality-guardrails.md`
-
----
-
-## Style Presets
-
-See `STYLE_PRESETS.md` for 31 curated styles (11 original + 20 extended) plus Kami Warm Editorial:
-
-**Original 11:** Modern SaaS (default), Neon Cyber, Midnight Executive, Deep Space, Terminal Green, Paper & Ink, Swiss Modern, Soft Pastel, Warm Editorial, Brutalist, Gradient Wave
-
-**Extended 20:** Bold Signal, Electric Studio, Creative Voltage, Dark Botanical, Notebook Tabs, Pastel Geometry, Split Pastel, Vintage Editorial, Liquid Glass Bento, Engineering Blueprint, Watercolor Map, Golden Serif Quote, Chalkboard Lesson, Exploded Layer Stack, Hyperreal Product, Summary Infographic, Cobalt Grid, 8-Bit Orbit, Raw Grid, Broadside
-
-**Kami Warm Editorial**: a full editorial spec for print-quality, paper-like decks. See the Kami section in `STYLE_PRESETS.md`.
-
-Full CSS and font details in `STYLE_PRESETS.md`.
-
----
-
-## How to Read This Skill
-
-1. Read this file first. It contains the Quick Start, Pre-Flight Scoping, and the 6-phase overview.
-2. Load reference files on demand when you reach that phase. Do not load all references at once.
-3. Before delivering any deck, load `references/quality-guardrails.md` and run the Self-Check checklist.
-4. For specialized modes (Cinematic, Swiss Strict, Editorial Web, etc.), load `references/specialized-modes.md` only when the user requests that mode.
-5. For GSAP animations, load `references/animation-patterns.md` when the user wants motion beyond the standard CSS transitions.
-
-This progressive disclosure structure saves context tokens. The original single-file SKILL.md was 1,195 lines. This entry point is ~200 lines. Each reference file is loaded only when needed.
-
----
-
-## Export Quick Reference
-
-```bash
-# PPTX export (Path A: python-pptx, image-based)
-python3 scripts/pptx_export.py presentation.html --output presentation.pptx
-
-# PPTX import (convert existing .pptx to JSON for DeckMason)
-python3 scripts/pptx_import.py input.pptx --output decks/input_deck.json
-
-# Visual preview (3 themes for user to pick)
-python3 scripts/preview_themes.py "Your Topic"
-
-# PDF export (headless Chrome)
-chrome --headless --print-to-pdf=presentation.pdf --run-all-compositor-stages-before-draw --virtual-time-budget=5000 presentation.html
-
-# Vercel deploy (live URL)
-npx vercel
-```
-
----
-
-## Requirements
-
-- An AI coding agent with file system and terminal access
-- Any capable LLM backend
-- Python 3 + `python-pptx` for PPTX export path A (`pip3 install python-pptx`)
-- Node.js + `pptxgenjs` for PPTX export path B (`npm install pptxgenjs`)
-- Modern browser (Chrome/Edge/Firefox/Safari)
-
-No additional API keys. Everything runs locally.
-
----
-
-## npm Install (optional)
-
-```bash
-# Quick start without cloning
-npx deckmason init [dir]
-
-# Global install
-npm install -g deckmason
-deckmason init
-deckmason themes
-deckmason preview "Your Topic"
-deckmason import company-deck.pptx
-```
-
-See README.md for full npm instructions.
+- Never invent a number, quote, customer, or story. If a fact is missing, ask for it or leave it out.
+- One idea per slide. If it does not fit, make two slides.
+- Nothing smaller than 24px on the 1920 by 1080 canvas.
+- Every slide must be complete as a still picture.

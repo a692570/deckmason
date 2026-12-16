@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck title</title>
+<style>
+/* 1. Direction. Write these from your direction sheet. Nothing here has a default on purpose.
+   Name colours by what they mean in this deck, never by role ("accent") or hue ("blue"). */
+:root {
+  --ground: #fff;
+  --ink: #000;
+  --face: sans-serif;
+}
+
+/* 2. Canvas. Leave this block alone. Every slide is 1920 by 1080 CSS pixels.
+   Use px inside slides. Never vw, vh, or clamp(): the script scales the canvas, so they would scale twice. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); }
+body { font-family: var(--face); color: var(--ink); }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+.notes { display: none; }
+.js, .js body { height: 100%; overflow: hidden; }
+.js .deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.js .slide { position: absolute; inset: 0; visibility: hidden; }
+.js .slide.active { visibility: visible; }
+#bar { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 2px; font: 600 14px/1 system-ui, sans-serif; transition: opacity .2s; z-index: 2; }
+#bar > * { min-width: 44px; height: 44px; padding: 0 12px; border: 0; background: #111; color: #fff; font: inherit; display: grid; place-items: center; }
+#bar button { cursor: pointer; }
+#bar button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+#bar.idle:not(:focus-within) { opacity: 0; }
+#notes { position: fixed; inset: auto 0 0; max-height: 35vh; overflow: auto; padding: 20px 28px 72px; background: #111; color: #fff; font: 18px/1.5 system-ui, sans-serif; white-space: pre-line; z-index: 1; }
+#notes[hidden] { display: none; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body, .js, .js body { height: auto; overflow: visible; }
+  .js .deck { position: static; width: auto; height: auto; transform: none !important; }
+  .js .slide { position: relative; inset: auto; visibility: visible; break-after: page; }
+  .slide:last-of-type { break-after: auto; }
+  .slide, .slide * { animation: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #bar, #notes { display: none !important; }
+}
+
+/* 3. Motion, only if the direction calls for it.
+   Write the finished slide first. Then animate FROM another state, so the slide is complete without motion:
+     .motion .slide.active:not(.seen) .thing { animation: arrive .5s cubic-bezier(.2,.8,.2,1) backwards; }
+     @keyframes arrive { from { transform: translateX(-400px); } }
+   .motion is only set when the viewer has not asked for reduced motion. .seen stops repeats. */
+
+/* 4. This deck. */
+
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide" aria-label="Short name of slide 1">
+  <h1>Write the claim here</h1>
+  <aside class="notes">What the speaker says on this slide, and the source for any fact on it.</aside>
+</section>
+
+</main>
+<script>
+/* Player. Keys: arrows, space, Page Up/Down, Home, End, N for notes, F for full screen. Swipe on touch. */
+(() => {
+  const root = document.documentElement, deck = document.querySelector('.deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  let at = -1, timer;
+  root.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+
+  const bar = document.createElement('nav');
+  bar.id = 'bar'; bar.setAttribute('aria-label', 'Slides');
+  bar.innerHTML = '<button type="button">Back</button><span aria-live="polite"></span><button type="button">Next</button>';
+  const notes = document.createElement('div');
+  notes.id = 'notes'; notes.hidden = true;
+  document.body.append(bar, notes);
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === at) return;
+    if (at >= 0) { slides[at].classList.remove('active'); slides[at].classList.add('seen'); }
+    at = i;
+    slides[i].classList.add('active');
+    bar.children[1].textContent = `${i + 1} / ${slides.length}`;
+    notes.textContent = slides[i].querySelector('.notes')?.textContent.trim() || 'No notes for this slide.';
+    root.style.background = getComputedStyle(slides[i]).backgroundColor;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function wake() {
+    bar.classList.remove('idle'); clearTimeout(timer);
+    timer = setTimeout(() => bar.classList.add('idle'), 2500);
+  }
+  bar.children[0].onclick = () => go(at - 1);
+  bar.children[2].onclick = () => go(at + 1);
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === ' ' && e.target.closest('button, a')) return;
+    const k = { ArrowRight: at + 1, ArrowDown: at + 1, PageDown: at + 1, ' ': at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, PageUp: at - 1, Home: 0, End: slides.length - 1 }[e.key];
+    if (k !== undefined) { e.preventDefault(); go(k); }
+    else if (e.key.toLowerCase() === 'n') notes.hidden = !notes.hidden;
+    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
+  });
+  let x0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    const d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 50) go(at + (d < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('pointermove', wake);
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => go((parseInt(location.hash.slice(1), 10) || 1) - 1));
+  window.deckmason = { go, count: slides.length };
+  fit(); wake(); go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

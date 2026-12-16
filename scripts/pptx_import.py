@@ -1,65 +1,29 @@
 #!/usr/bin/env python3
-"""
-PPTX Import Script for DeckMason
+"""Read a .pptx file into JSON that an agent can use as source material.
 
-Reads an existing .pptx file and extracts slide content into a structured
-JSON file that DeckMason can use as source material for HTML generation.
+    python3 scripts/pptx_import.py old.pptx [-o old.json]
 
-Usage:
-    python3 pptx_import.py input.pptx [--output decks/input_deck.json]
+Writes titles, text with indent levels, tables, speaker notes, background colour,
+theme colours, and theme fonts. Saves pictures to a folder named after the output
+file, such as old-images/. Goes inside groups. Prints a warning and adds an entry to
+"not_read" for anything it cannot extract, such as charts and SmartArt.
 
-Extracts per slide:
-    - Slide layout type
-    - Title text
-    - Body text and paragraphs
-    - Images with positions and sizes
-    - Speaker notes
+Positions and sizes are in pixels at 96 per inch.
 
-Extracts from theme1.xml inside the pptx:
-    - Theme colors (color scheme)
-    - Theme fonts (major and minor font)
-
-Requirements:
-    pip3 install python-pptx
-
-Output:
-    A JSON file with this structure:
-    {
-        "source_file": "input.pptx",
-        "slide_count": 10,
-        "theme": {
-            "colors": {"dk1": "#000000", "lt1": "#ffffff", ...},
-            "fonts": {"major": "Calibri Light", "minor": "Calibri"}
-        },
-        "slides": [
-            {
-                "index": 0,
-                "layout": "Title Slide",
-                "title": "Presentation Title",
-                "subtitle": "Subtitle text",
-                "body": ["Bullet 1", "Bullet 2"],
-                "paragraphs": [{"text": "...", "level": 0}],
-                "images": [{"path": "media/image1.png", "left": 100, "top": 200, "width": 400, "height": 300}],
-                "notes": "Speaker notes text",
-                "background_color": "#ffffff"
-            }
-        ]
-    }
+Needs: pip install python-pptx
 """
 
 import argparse
 import json
 import os
 import sys
-import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
 
 # python-pptx is required
 try:
     from pptx import Presentation
-    from pptx.util import Emu, Inches, Pt
-    from pptx.enum.text import PP_ALIGN
+    from pptx.enum.shapes import MSO_SHAPE_TYPE
 except ImportError:
     print("ERROR: python-pptx is not installed.", file=sys.stderr)
     print("Install it with: pip3 install python-pptx", file=sys.stderr)
@@ -154,16 +118,70 @@ def extract_theme_from_pptx(pptx_path):
     return theme
 
 
-def extract_slide_data(slide, index):
+def walk(shapes):
+    """Yield every shape, going inside groups."""
+    for shape in shapes:
+        if shape.shape_type == MSO_SHAPE_TYPE.GROUP:
+            yield from walk(shape.shapes)
+        else:
+            yield shape
+
+
+def read_shape(shape, slide_data, image_dir):
+    """Add one shape's text, table, or picture to the slide data."""
+    number = slide_data["index"] + 1
+    box = {"left": emu_to_px(shape.left), "top": emu_to_px(shape.top),
+           "width": emu_to_px(shape.width), "height": emu_to_px(shape.height)}
+
+    if getattr(shape, "has_table", False) and shape.has_table:
+        slide_data["tables"].append([[cell.text.strip() for cell in row.cells] for row in shape.table.rows])
+        return
+
+    try:
+        image = shape.image
+    except (AttributeError, ValueError, KeyError):
+        image = None
+    if image is not None:
+        os.makedirs(image_dir, exist_ok=True)
+        name = "{:02d}-{}.{}".format(number, len(slide_data["images"]) + 1, image.ext)
+        with open(os.path.join(image_dir, name), "wb") as f:
+            f.write(image.blob)
+        alt = shape._element.xpath(".//p:cNvPr")[0].get("descr", "")
+        slide_data["images"].append(dict(box, path=os.path.join(os.path.basename(image_dir), name), alt=alt))
+        return
+
+    if not shape.has_text_frame:
+        if shape.shape_type not in (MSO_SHAPE_TYPE.LINE, MSO_SHAPE_TYPE.FREEFORM):
+            kind = str(shape.shape_type).split(" ")[0].lower()
+            print("  WARNING: slide {}: could not read a {} named {!r}".format(number, kind, shape.name), file=sys.stderr)
+            slide_data["not_read"].append("{}: {}".format(kind, shape.name))
+        return
+
+    text = shape.text_frame.text.strip()
+    if not text:
+        return
+    role = str(shape.placeholder_format.type).lower() if shape.is_placeholder else ""
+    if "subtitle" in role:
+        slide_data["subtitle"] = text
+    elif "title" in role and not slide_data["title"]:
+        slide_data["title"] = text
+    else:
+        for para in shape.text_frame.paragraphs:
+            if para.text.strip():
+                slide_data["paragraphs"].append({"text": para.text.strip(), "level": para.level})
+
+
+def extract_slide_data(slide, index, image_dir):
     """Extract all relevant data from a single slide."""
     slide_data = {
         "index": index,
         "layout": "",
         "title": "",
         "subtitle": "",
-        "body": [],
         "paragraphs": [],
+        "tables": [],
         "images": [],
+        "not_read": [],
         "notes": "",
         "background_color": None,
     }
@@ -188,80 +206,8 @@ def extract_slide_data(slide, index):
     except (AttributeError, KeyError, TypeError):
         pass
 
-    # Extract text from all shapes
-    for shape in slide.shapes:
-        shape_type = str(shape.shape_type) if shape.shape_type else "UNKNOWN"
-
-        # Check if this is the title placeholder
-        if shape.has_text_frame:
-            tf = shape.text_frame
-            text = tf.text.strip()
-            if not text:
-                continue
-
-            # Identify title vs body by placeholder type or position
-            is_title = False
-            is_subtitle = False
-            try:
-                if shape.is_placeholder:
-                    ph_type = shape.placeholder_format.type
-                    ph_idx = shape.placeholder_format.idx
-                    type_str = str(ph_type).lower()
-                    # idx 0 = title, idx 1 = subtitle (only if type is SUBTITLE)
-                    if ph_idx == 0 or type_str == "title" or type_str == "center_title":
-                        is_title = True
-                    elif "subtitle" in type_str:
-                        is_subtitle = True
-            except (AttributeError, KeyError):
-                pass
-
-            # Fallback: if shape is at the top of the slide and large, treat as title
-            if not is_title and not is_subtitle:
-                try:
-                    if shape.top is not None and shape.top < Emu(914400 * 1.5):
-                        # Top 1.5 inches
-                        if shape.height is not None and shape.height > Emu(914400 * 0.5):
-                            is_title = True
-                except (TypeError, AttributeError):
-                    pass
-
-            if is_title:
-                slide_data["title"] = text
-            elif is_subtitle:
-                slide_data["subtitle"] = text
-            else:
-                # Body text: collect paragraphs
-                for para in tf.paragraphs:
-                    para_text = para.text.strip()
-                    if para_text:
-                        level = 0
-                        try:
-                            level = para.level
-                        except (AttributeError, KeyError):
-                            pass
-                        slide_data["body"].append(para_text)
-                        slide_data["paragraphs"].append({
-                            "text": para_text,
-                            "level": level,
-                        })
-
-        # Extract images
-        if "PICTURE" in shape_type or "IMAGE" in shape_type:
-            image_info = {
-                "path": "",
-                "left": emu_to_px(shape.left),
-                "top": emu_to_px(shape.top),
-                "width": emu_to_px(shape.width),
-                "height": emu_to_px(shape.height),
-            }
-            try:
-                image_info["path"] = shape.image.filename or ""
-            except (AttributeError, KeyError):
-                try:
-                    image_info["path"] = shape.image.blob.filename or "image"
-                except (AttributeError, KeyError):
-                    image_info["path"] = "image_{}".format(len(slide_data["images"]))
-            slide_data["images"].append(image_info)
+    for shape in walk(slide.shapes):
+        read_shape(shape, slide_data, image_dir)
 
     # Extract speaker notes
     try:
@@ -294,11 +240,12 @@ def import_pptx(pptx_path, output_path):
     print("  Slides found: {}".format(len(prs.slides)))
 
     slides_data = []
+    image_dir = os.path.splitext(output_path)[0] + "-images"
     for index, slide in enumerate(prs.slides):
-        slide_data = extract_slide_data(slide, index)
+        slide_data = extract_slide_data(slide, index, image_dir)
         slides_data.append(slide_data)
         title_preview = slide_data["title"][:50] if slide_data["title"] else "(no title)"
-        print("    Slide {}: {} [{}]".format(index, title_preview, slide_data["layout"]))
+        print("    Slide {}: {} [{}]".format(index + 1, title_preview, slide_data["layout"]))
 
     result = {
         "source_file": os.path.basename(pptx_path),
@@ -328,12 +275,11 @@ def main():
     parser.add_argument("input", help="Path to the .pptx file to import")
     parser.add_argument(
         "--output", "-o",
-        default="decks/input_deck.json",
-        help="Output JSON file path (default: decks/input_deck.json)"
+        help="Output JSON path (default: the input name with .json)"
     )
     args = parser.parse_args()
 
-    import_pptx(args.input, args.output)
+    import_pptx(args.input, args.output or os.path.splitext(args.input)[0] + ".json")
 
 
 if __name__ == "__main__":

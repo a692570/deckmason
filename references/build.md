@@ -7,7 +7,7 @@ How to turn the direction sheet into slides. Start by copying `templates/deck.ht
 - Each slide is `<section class="slide" aria-label="Short name">` with its notes in `<aside class="notes">`.
 - The canvas is 1920 by 1080 CSS pixels. A script scales it to fit any window. Position and size everything in px. Never use vw, vh, or `clamp()` inside a slide, because the canvas is already scaled.
 - Arrow keys, space, swipe, N for notes, and F for full screen already work. So do printing and reading without JavaScript. Leave the canvas block and the script alone.
-- Put the deck's own CSS in section 4 of the style block. Link a web font in the head. `deck.py inline` will put it inside the file later.
+- Put the deck's own CSS in section 4 of the style block. Link a web font in the head. `deck.py inline` will put it inside the file later, so ignore the internet warning from `check` until then.
 
 ## Lay out each slide from its content
 
@@ -21,7 +21,7 @@ Absolute positioning is fine here, because the canvas never changes size. Use gr
 
 | Text | px on the canvas |
 |---|---|
-| Headline | 96 to 260 |
+| Headline | 96 to 260. If it does not fit, cut words, not size |
 | Supporting sentence | 40 to 64 |
 | Labels, table cells, chart labels | 28 to 40 |
 | Credits and sources | 24 to 28 |

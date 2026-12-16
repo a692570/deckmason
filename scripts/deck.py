@@ -84,7 +84,7 @@ def shoot(page, i):
 
 def cmd_shots(args):
     Image = need("PIL.Image", "pillow")
-    out = Path(args.out or Path(args.deck).with_suffix("").name + "-shots")
+    out = Path(args.out or Path(args.deck).with_name(Path(args.deck).stem + "-shots"))
     out.mkdir(parents=True, exist_ok=True)
     with browser() as b:
         page = open_deck(b, args.deck)
@@ -187,7 +187,7 @@ def overlap(a, b):
 
 def cmd_check(args):
     Image = need("PIL.Image", "pillow")
-    fails, warns, spots, plain_grounds, sizes = [], [], [], 0, []
+    fails, warns, spots, plain_grounds = [], [], [], 0
     log = {"errors": [], "remote": []}
     with browser() as b:
         page = open_deck(b, args.deck, log=log)
@@ -235,7 +235,8 @@ def cmd_check(args):
             heads = [l for l in read if l["heading"]]
             biggest = max(read, key=lambda l: l["size"], default=None)
             if biggest:
-                sizes.append(biggest["size"])
+                if biggest["size"] < 95:
+                    say(warns, f'the largest text is only {biggest["size"]:.0f}px. Cut words and set it at 96px or more')
                 spots.append((round(biggest["x"] / 120), round(biggest["y"] / 120), round(biggest["size"] / 24)))
             for h in heads:
                 for l in read:
@@ -256,9 +257,12 @@ def cmd_check(args):
         if n > 3 and same > n / 2:
             (fails if same > n * 0.6 else warns).append(f"deck: the largest text is in the same place at the same size on {same} of {n} slides. Let the idea decide where it goes")
         if n > 3 and plain_grounds > n * 0.6:
-            warns.append(f"deck: {plain_grounds} of {n} slides are mostly white, cream, or black. Does the background mean anything?")
-        if n > 3 and sorted(sizes)[len(sizes) // 2] < 96:
-            warns.append(f"deck: the largest text on a typical slide is only {sorted(sizes)[len(sizes) // 2]:.0f}px")
+            reason = re.search(r'data-plain-ground="([^"]+)"', source)
+            text = f"deck: {plain_grounds} of {n} slides are mostly white, cream, or near-black"
+            if reason:
+                warns.append(f"{text}. Reason given: {reason.group(1)}")
+            else:
+                fails.append(f"{text}. Give the background a colour that means something, or say why not in <main class=\"deck\" data-plain-ground=\"reason\">")
         for f in missing:
             warns.append(f"deck: font {f} is named but no web font with that name loaded, so other computers will show something else")
         if log["remote"]:

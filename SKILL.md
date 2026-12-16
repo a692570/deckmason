@@ -43,11 +43,13 @@ Then build the rest.
 ## 5. Look
 
 ```bash
-python3 scripts/deck.py shots deck.html    # one PNG per slide and a contact sheet
+python3 scripts/deck.py shots deck.html    # one PNG per slide and sheet.png, in deck-shots/ beside the deck
 python3 scripts/deck.py check deck.html    # measures clipping, overlap, size, contrast, sameness
 ```
 
-Fix every failure from `check`, and fix or explain everything it lists under LOOK AT. Then open `sheet.png` and every slide at full size, and answer these in writing:
+`scripts/` is in this skill's folder. Your deck can be anywhere, so use full paths if you need to.
+
+Fix every failure from `check`, and fix or explain everything it lists under LOOK AT. It cannot see text running into shapes, so look for that yourself. Then open `sheet.png` and every slide at full size, and answer these in writing:
 
 1. Cover the words. Could you still guess the subject? Does the idea fill the slide, or sit in a corner of it?
 2. On each slide, what do you see first? Is it the point of the slide?

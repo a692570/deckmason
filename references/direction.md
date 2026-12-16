@@ -4,7 +4,7 @@ How to find a visual idea that belongs to one subject, test it, and write it dow
 
 ## A. Collect raw material
 
-Go through your sources and fill in this table with specific things from this subject. Aim for at least twelve entries. "Security" is not an entry. "A password with one character changed" is.
+Go through your sources and fill in this table with specific things from this subject. Aim for at least twelve entries. "Security" is not an entry. "A password with one character changed" is. You may use general knowledge to fill the table. Only checked facts go on slides.
 
 | Look for | Ask | Example, from a deck about bees |
 |---|---|---|
@@ -28,14 +28,14 @@ The verb matters most. An idea that only says what the deck looks like ("looks l
 - Costume: a deck about a moon landing with stars and a dark background.
 - Idea: on every slide the moon's surface is as high as it really was at that moment, so the ground rises until it fills the last slide.
 
-Your three ideas must come from three different rows of the table. If you can, draw each one as three small rectangles with the main shapes in them. If all three rectangles look the same, the idea does nothing.
+Your three ideas must come from three different rows of the table. For each one, describe the main shapes on three different slides. If the three descriptions are the same, the idea does nothing.
 
 ## C. Test them
 
 Drop an idea if it fails any of these.
 
 1. **Swap.** Replace the subject with a different one. If the idea still works, it belongs to neither.
-2. **States.** Write down what the idea looks like on each slide in your outline. You need at least four clearly different states, or one per slide in a short deck. "Same as before" on more than a third of the slides is a fail.
+2. **States.** Write down what the idea looks like on each slide in your outline. You need at least four clearly different states, or one per slide if the deck has fewer than eight. "Same as before" on more than a third of the slides is a fail.
 3. **Work.** Say what the viewer learns from it without reading. It should show an amount, a position, a change, or a cause.
 4. **Reach.** Can you build it well with type, flat shapes, simple drawn geometry, real data, or pictures you may use? If it needs an illustration you cannot make, find another way to show it.
 5. **First thought.** Write down what most people would do for this subject. If your idea is that, keep looking.
@@ -50,13 +50,28 @@ Use one family. Set it large and heavy, and use weight, width, and size for cont
 
 Pick it by asking where this subject's words normally appear: on a form, a sign, an instrument, a ticket, a terminal, a children's book. Look for an open-licence face with that character, then set your longest real headline in two or three candidates and look at them. Google Fonts and Fontshare both have searchable lists. Check the licence, and check that the face has every character you need.
 
+Some places to start, all on Google Fonts under open licences. They are starting points, so look beyond them:
+
+| Where the words would appear | Faces |
+|---|---|
+| Road and trail signs, wayfinding | Overpass, National Park, Barlow Condensed |
+| Posters and sports | Anton, Big Shoulders, Saira Condensed |
+| Food, packaging, shopfronts | Caprasimo, Chango, Bagel Fat One |
+| Forms, notices, public information | Public Sans, Libre Franklin, Atkinson Hyperlegible Next |
+| Mid-century science and engineering | Jost, League Spartan |
+| Newspapers and old books | Abril Fatface, Old Standard TT, Bodoni Moda |
+| Handmade, playful, for children | Grandstander, Rubik |
+| Typed or entered into a machine | Martian Mono, Courier Prime |
+
+Monospace is a habit too. Use it only when the subject's words are really typed, coded, or lined up in columns.
+
 Do not take the first font that comes to mind. If you would have used it for the last deck too, it is a habit.
 
 ## E. Give colours meanings
 
 Write a sentence for each colour: "**[colour]** means **[kind of thing]**". For example, who is speaking, which season it is, or whether we are inside or outside. Use between two and five. A colour that does not complete the sentence is not needed. This includes the background: if you are about to write "the ground is off-white and means nothing", give the ground a meaning. Every time that kind of thing appears, it has that colour, and nothing else does.
 
-Let colours fill large flat areas, including the whole slide. A thin accent line on a white or black slide is the timid version. Take the colours from the subject's real materials where you can, and check them for contrast: 4.5 to 1 for text, 3 to 1 for text of 32px and up.
+Let colours fill large flat areas, including the whole slide. White, cream, grey, charcoal, and black are the timid backgrounds. Use one for most of the deck only if the subject is really that colour, as the sky is above the Moon. Otherwise the main background has a clear hue. Take colours from the subject's real materials and make them stronger than life, the way a poster would: dough becomes yellow, a counter becomes blue tile. Check the contrast: 4.5 to 1 for text, 3 to 1 for text of 32px and up.
 
 People who are colour-blind must be able to follow it too, so pair each colour with a label or a position.
 
@@ -64,7 +79,7 @@ People who are colour-blind must be able to follow it too, so pair each colour w
 
 Write one line per slide that says where the idea is, how much of the slide it fills, and where the heading goes. For example: "3: dough fills the bottom two thirds, heading inside it" or "4: band across the middle, heading below".
 
-- The idea fills at least half of most slides. If it would fit in a box in the corner, it is an illustration and not a direction. Make it bigger until it runs off an edge.
+- The idea fills at least half of most slides, counting everything that changes shape or colour because of it. If it would fit in a box in the corner, it is an illustration and not a direction. Make it bigger until it runs off an edge.
 - The heading is in at least three different places across the deck, because it goes wherever the idea leaves room.
 - The background colour or the amount of it changes when the meaning changes.
 

@@ -17,6 +17,8 @@ Move between how things are and how they could be. A run of problems followed by
 
 One sentence per slide. Each sentence is a claim, so "Support costs doubled in March" and not "Support costs". Read the list aloud. If it makes sense without the slides, the order is right.
 
+Keep each headline to about nine words so that it can be set large. Put the rest in the supporting sentence or the notes. "Bake when it has doubled", and not "It is ready to bake with when it has at least doubled in height after a feed".
+
 After each sentence, note the kind of evidence: a sequence, a comparison, an amount, a place, a quotation, a part of a whole. The kind of evidence decides the layout in the next step. Three slides in a row with the same kind need a break.
 
 Typical lengths: 5 to 8 slides for a short decision, 10 to 15 for a pitch or a 15-minute talk, 20 to 30 for a 45-minute talk. Cut a slide before you shrink its text.
@@ -24,7 +26,7 @@ Typical lengths: 5 to 8 slides for a short decision, 10 to 15 for a pitch or a 1
 ## Use real words and numbers
 
 - Quote people exactly, with a name and a source. The way someone really said it is usually better than your summary.
-- Check every figure against the original source. Note the source in the slide's speaker notes, and put a short credit on the slide if the audience may question it.
+- Check every figure against the original source. Note the source in the slide's speaker notes, and put a short credit on the slide if the audience may question it. If the only source is what the user told you, write that.
 - Say what a number is compared with. 41% of what, measured when, by whom.
 - If you use an invented example to explain something, label it as an example.
 - If you need something you do not have, ask. Do not write a placeholder into a finished slide.
@@ -34,7 +36,7 @@ Typical lengths: 5 to 8 slides for a short decision, 10 to 15 for a pitch or a 1
 - Say each line aloud. If nobody would say it, rewrite it.
 - A line must tell the audience something. If it only sounds good, replace it with a fact.
 - Avoid pairs like "Not X. Y.", lists of three for rhythm, slogans, and words that only praise.
-- A heading says what its section contains. The closing slide says what to do, who does it, and by when.
+- A heading says what its section contains. If the deck asks for something, the closing slide says what to do, who does it, and by when. If it does not, end on the thing people should remember.
 - After drafting, try removing a third of the words. Put back only what is missed.
 
 ## Speaker notes

@@ -187,7 +187,7 @@ def overlap(a, b):
 
 def cmd_check(args):
     Image = need("PIL.Image", "pillow")
-    fails, warns, spots = [], [], []
+    fails, warns, spots, plain_grounds, sizes = [], [], [], 0, []
     log = {"errors": [], "remote": []}
     with browser() as b:
         page = open_deck(b, args.deck, log=log)
@@ -229,9 +229,13 @@ def cmd_check(args):
                         say(fails, f'text overlaps: "{a["text"][:30]}" and "{c["text"][:30]}"')
             if not d["notes"]:
                 say(warns, "no speaker notes")
+            small_view = list(bare.resize((48, 27)).getdata())
+            pale = sum(min(q) > 205 or max(q) < 40 for q in small_view)
+            plain_grounds += pale > len(small_view) * 0.6
             heads = [l for l in read if l["heading"]]
             biggest = max(read, key=lambda l: l["size"], default=None)
             if biggest:
+                sizes.append(biggest["size"])
                 spots.append((round(biggest["x"] / 120), round(biggest["y"] / 120), round(biggest["size"] / 24)))
             for h in heads:
                 for l in read:
@@ -248,8 +252,13 @@ def cmd_check(args):
         missing = page.evaluate("""() => { const used = new Set([...document.querySelectorAll('.slide *')].map(e => getComputedStyle(e).fontFamily.split(',')[0].trim()));
             const generic = /^(system-ui|sans-serif|serif|monospace|ui-)/; return [...used].filter(f => !generic.test(f.replace(/["']/g, '')) && ![...document.fonts].some(x => x.family.replace(/["']/g, '') === f.replace(/["']/g, '') && x.status === 'loaded')); }""")
         source = Path(args.deck).read_text(encoding="utf-8")
-        if n > 3 and max(spots.count(s) for s in spots) > n / 2:
-            warns.append(f"deck: the largest text sits in the same place at the same size on {max(spots.count(s) for s in spots)} of {n} slides")
+        same = max((spots.count(x) for x in spots), default=0)
+        if n > 3 and same > n / 2:
+            (fails if same > n * 0.6 else warns).append(f"deck: the largest text is in the same place at the same size on {same} of {n} slides. Let the idea decide where it goes")
+        if n > 3 and plain_grounds > n * 0.6:
+            warns.append(f"deck: {plain_grounds} of {n} slides are mostly white, cream, or black. Does the background mean anything?")
+        if n > 3 and sorted(sizes)[len(sizes) // 2] < 96:
+            warns.append(f"deck: the largest text on a typical slide is only {sorted(sizes)[len(sizes) // 2]:.0f}px")
         for f in missing:
             warns.append(f"deck: font {f} is named but no web font with that name loaded, so other computers will show something else")
         if log["remote"]:

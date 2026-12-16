@@ -28,7 +28,7 @@ Read `references/story.md`. Write the outline as a list of sentences, one per sl
 
 ## 3. Direction
 
-Read `references/direction.md` and do the whole exercise. You finish with a direction sheet of about ten lines: the idea, what it does on each slide, the typeface, what each colour means, and where the big moment is.
+Read `references/direction.md` and do the whole exercise. You finish with a direction sheet: the idea, what it does on each slide, where it sits and how much it fills, the typeface, what each colour means, and where the big moment is.
 
 Show the user the direction sheet and the outline together, and wait for a reply if they are there to give one. If they are not, say what you assumed and go on.
 
@@ -47,9 +47,9 @@ python3 scripts/deck.py shots deck.html    # one PNG per slide and a contact she
 python3 scripts/deck.py check deck.html    # measures clipping, overlap, size, contrast, sameness
 ```
 
-Fix every failure from `check`. Then open `sheet.png` and every slide at full size, and answer these in writing:
+Fix every failure from `check`, and fix or explain everything it lists under LOOK AT. Then open `sheet.png` and every slide at full size, and answer these in writing:
 
-1. Cover the words. Could you still guess the subject?
+1. Cover the words. Could you still guess the subject? Does the idea fill the slide, or sit in a corner of it?
 2. On each slide, what do you see first? Is it the point of the slide?
 3. Could you tell any two slides apart from across a room?
 4. Does every group have a plain label, and does every item say what it is?

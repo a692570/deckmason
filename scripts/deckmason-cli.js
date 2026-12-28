@@ -22,10 +22,13 @@ deckmason shots <deck.html>   One PNG per slide and a contact sheet
 deckmason check <deck.html>   Measure clipping, overlap, size, and contrast
 deckmason inline <deck.html>  Put fonts and images inside the file
 deckmason pdf <deck.html>     Export a PDF
-deckmason pptx <deck.html>    Export PowerPoint (add --editable for text boxes)
+deckmason pptx <deck.html>    Export PowerPoint (add --editable for text boxes, saved as <deck>-editable.pptx)
 deckmason import <old.pptx>   Read a PowerPoint file into JSON
 
-Everything except init and new needs Python 3: pip install playwright python-pptx pillow`;
+Everything except init and new needs Python 3 and three packages. Set up once:
+  python3 -m venv ~/.deckmason
+  source ~/.deckmason/bin/activate     (again in each new terminal)
+  pip install playwright python-pptx pillow`;
 
 function fail(message) {
   console.error(message);

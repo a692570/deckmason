@@ -70,6 +70,22 @@ class Scripts(unittest.TestCase):
                 self.assertTrue((out.parent / slide["images"][0]["path"]).exists())
                 self.assertEqual([p["text"] for p in slide["paragraphs"]], ["A claim"] if flag else [])
 
+    def test_editable_pptx_does_not_replace_the_exact_one(self):
+        source = deck(self.dir.name, '<section class="slide"><h1>A</h1></section>')
+        self.assertEqual(run("deck.py", "pptx", source).returncode, 0)
+        exact = source.with_suffix(".pptx").read_bytes()
+        self.assertEqual(run("deck.py", "pptx", source, "--editable").returncode, 0)
+        self.assertEqual(source.with_suffix(".pptx").read_bytes(), exact)
+        self.assertTrue(source.with_name("deck-editable.pptx").exists())
+
+    def test_missing_package_gives_venv_commands(self):
+        # -S hides installed packages. The commands differ in and out of a virtual environment, but both end the same way.
+        source = deck(self.dir.name, '<section class="slide"><h1>A</h1></section>')
+        result = subprocess.run([sys.executable, "-S", str(ROOT / "scripts" / "deck.py"), "pdf", str(source)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Missing package: playwright", result.stderr)
+        self.assertIn("-m pip install playwright python-pptx pillow", result.stderr)
+
     def test_pptx_lists_its_notes_master(self):
         # Keynote and Quick Look refuse to open the file without this entry.
         from pptx import Presentation

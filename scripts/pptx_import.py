@@ -10,7 +10,7 @@ file, such as old-images/. Goes inside groups. Prints a warning and adds an entr
 
 Positions and sizes are in pixels at 96 per inch.
 
-Needs: pip install python-pptx
+Needs python-pptx. references/export.md has the setup commands.
 """
 
 import argparse
@@ -26,7 +26,10 @@ try:
     from pptx.enum.shapes import MSO_SHAPE_TYPE
 except ImportError:
     print("ERROR: python-pptx is not installed.", file=sys.stderr)
-    print("Install it with: pip3 install python-pptx", file=sys.stderr)
+    print("Set up a virtual environment once:", file=sys.stderr)
+    print("  python3 -m venv ~/.deckmason", file=sys.stderr)
+    print("  ~/.deckmason/bin/pip install playwright python-pptx pillow", file=sys.stderr)
+    print("Then run this command again with ~/.deckmason/bin/python in place of python3.", file=sys.stderr)
     sys.exit(1)
 
 

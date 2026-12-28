@@ -5,20 +5,24 @@ Commands for PDF, PowerPoint, offline HTML, and for starting from an existing Po
 ## Set up once
 
 ```bash
-pip install playwright python-pptx pillow
-playwright install chromium     # skip this if Chrome or Edge is installed
+python3 -m venv ~/.deckmason
+~/.deckmason/bin/pip install playwright python-pptx pillow
+~/.deckmason/bin/playwright install chromium     # skip this if Chrome or Edge is installed
+source ~/.deckmason/bin/activate                 # lets python3 find the packages in this terminal
 ```
+
+If each of your commands runs in a new shell, the last line does not carry over. Use `~/.deckmason/bin/python` in place of `python3` in every command for this skill. On Windows, the programs are in `.deckmason\Scripts` instead of `.deckmason/bin`.
 
 ## Export
 
 ```bash
 python3 scripts/deck.py inline deck.html -o final.html   # fonts and pictures inside one file
 python3 scripts/deck.py pdf final.html                   # one 16:9 page per slide
-python3 scripts/deck.py pptx final.html                  # exact pictures, with speaker notes
-python3 scripts/deck.py pptx final.html --editable       # real text boxes over a picture
+python3 scripts/deck.py pptx final.html                  # final.pptx: exact pictures, with speaker notes
+python3 scripts/deck.py pptx final.html --editable       # final-editable.pptx: real text boxes over a picture
 ```
 
-Run `inline` first. It needs the internet to fetch Google Fonts or Fontshare, and the result does not. Keep the original file for editing.
+Run `inline` first. It needs the internet to fetch Google Fonts or Fontshare, and the result does not. Keep the original file for editing. Use `-o` on any export to choose the file name.
 
 Choose the PowerPoint version with the user:
 

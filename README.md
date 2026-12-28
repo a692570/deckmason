@@ -46,12 +46,16 @@ npx github:a692570/deckmason init ./deckmason
 
 You can also clone this repository and point your agent at `SKILL.md`.
 
-For checking and exporting, you need Python 3 and a browser:
+For checking and exporting, you need Python 3 and a browser. Set up a virtual environment once. Homebrew and many Linux versions of Python refuse a plain `pip install`.
 
 ```bash
+python3 -m venv ~/.deckmason
+source ~/.deckmason/bin/activate
 pip install playwright python-pptx pillow
 playwright install chromium   # skip this if you have Chrome or Edge
 ```
+
+Run `source ~/.deckmason/bin/activate` again in each new terminal, or use `~/.deckmason/bin/python` in place of `python3`. On Windows, the activate command is `%USERPROFILE%\.deckmason\Scripts\activate`.
 
 You don't need an account or an API key for DeckMason. It's made for Claude Code, and it should also work with any agent that can read files and run commands.
 
@@ -76,8 +80,8 @@ Your agent runs these, and you can run them yourself.
 | `python3 scripts/deck.py check deck.html` | Opens the deck in a browser and reports text that is clipped, overlapping, too small, or too faint, layouts that repeat, plain backgrounds with no reason given, and slides that vanish without JavaScript |
 | `python3 scripts/deck.py inline deck.html` | Puts web fonts and pictures inside the file |
 | `python3 scripts/deck.py pdf deck.html` | Makes a PDF with one page per slide |
-| `python3 scripts/deck.py pptx deck.html` | Makes a PowerPoint file with an exact picture of each slide, plus notes |
-| `python3 scripts/deck.py pptx deck.html --editable` | Makes a PowerPoint file with real text boxes over a picture |
+| `python3 scripts/deck.py pptx deck.html` | Makes `deck.pptx`, with an exact picture of each slide, plus notes |
+| `python3 scripts/deck.py pptx deck.html --editable` | Makes `deck-editable.pptx`, with real text boxes over a picture |
 | `python3 scripts/pptx_import.py old.pptx` | Reads text, tables, pictures, notes, and theme colors into JSON |
 
 ## Limits

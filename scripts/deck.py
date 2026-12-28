@@ -5,10 +5,13 @@
   deck.py check  deck.html            Measure clipping, overlap, size, contrast, sameness, and more
   deck.py pdf    deck.html            One 16:9 page per slide
   deck.py pptx   deck.html            Each slide as an exact picture, with speaker notes
-  deck.py pptx   deck.html --editable Text as real text boxes, everything else as a picture
+  deck.py pptx   deck.html --editable Text as real text boxes, everything else as a picture, in deck-editable.pptx
   deck.py inline deck.html            Put web fonts and local images inside the file
 
-Needs: pip install playwright python-pptx pillow
+Needs playwright, python-pptx, and pillow. Set up once:
+  python3 -m venv ~/.deckmason
+  ~/.deckmason/bin/pip install playwright python-pptx pillow
+Then run this script with ~/.deckmason/bin/python.
 Uses Playwright's Chromium if present (playwright install chromium), else installed Chrome or Edge.
 """
 
@@ -31,7 +34,17 @@ def need(module, package):
     try:
         return __import__(module, fromlist=["_"])
     except ImportError:
-        sys.exit(f"Missing package. Run: pip install {package}")
+        packages = "playwright python-pptx pillow"
+        if sys.prefix != sys.base_prefix:
+            sys.exit(f'Missing package: {package}. Run: "{sys.executable}" -m pip install {packages}')
+        folder = Path.home() / ".deckmason"
+        python = folder / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+        sys.exit(
+            f"Missing package: {package}. Set up a virtual environment once:\n"
+            f'  "{sys.executable}" -m venv "{folder}"\n'
+            f'  "{python}" -m pip install {packages}\n'
+            f'Then run this command again with "{python}" in place of python3.'
+        )
 
 
 @contextmanager
@@ -46,7 +59,7 @@ def browser():
             except sync.Error:
                 continue
         if b is None:
-            sys.exit("No browser found. Run: playwright install chromium")
+            sys.exit(f'No browser found. Run: "{sys.executable}" -m playwright install chromium')
         try:
             yield b
         finally:
@@ -313,7 +326,8 @@ def cmd_pptx(args):
     from pptx.util import Emu, Pt
 
     emu = 6350  # 1920 px across a 13.333 inch slide
-    out = Path(args.out or Path(args.deck).with_suffix(".pptx"))
+    deck = Path(args.deck)
+    out = Path(args.out or deck.with_name(deck.stem + ("-editable.pptx" if args.editable else ".pptx")))
     prs = pptx.Presentation()
     prs.slide_width, prs.slide_height = Emu(W * emu), Emu(H * emu)
     left_in_picture = 0

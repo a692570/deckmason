@@ -1,6 +1,6 @@
 {
   "name": "deckmason",
-  "version": "0.2.0",
+  "version": "3.0.0",
   "description": "A skill that teaches coding agents to design a slide deck around its subject, then check it and export it to PDF and PowerPoint",
   "author": "Abhishek Sharma (https://abhisheksharma.si)",
   "homepage": "https://a692570.github.io/deckmason/",
